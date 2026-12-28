@@ -273,7 +273,7 @@ export default function Meeting({
             )}
             {nested && renderWeekdayBadge()}
             <div className="w-full min-w-0">
-                <p className={clsx(nested ? "text-[15px] leading-snug font-semibold" : {
+                <p className={clsx(nested ? "text-sm leading-snug font-semibold" : {
                     '!mb-3': !detailsOpen && !isTutorialOnlyMeeting,
                     '!mb-2': detailsOpen || isTutorialOnlyMeeting,
                     'cursor-pointer': collapsible && !isTutorialOnlyMeeting && 'pointer',

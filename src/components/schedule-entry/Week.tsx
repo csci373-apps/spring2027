@@ -35,7 +35,7 @@ export default function Week({
       <div id={week.id} tabIndex={-1} className="scroll-mt-24 bg-paper">
         <div className={rowClass}>
           <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
-          <span className="text-[15px] font-semibold">{week.title}</span>
+          <span className="text-sm font-semibold">{week.title}</span>
           <span className="col-start-2 text-sm text-muted sm:col-start-3">{holidayNote}</span>
         </div>
       </div>
@@ -58,7 +58,7 @@ export default function Week({
         >
           <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="text-[15px] font-semibold">{week.title}</span>
+            <span className="text-sm font-semibold">{week.title}</span>
             {!showDetails && dueLabels.length > 0 && (
               <span className="inline-flex flex-wrap items-center gap-1.5">
                 {dueLabels.map((label, idx) => (

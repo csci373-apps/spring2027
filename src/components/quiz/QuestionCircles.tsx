@@ -86,7 +86,7 @@ export default function QuestionCircles({
             title={`Question ${index + 1}${answered ? (shouldShowGrade ? (isCorrect ? ' - Correct' : ' - Incorrect') : ' - Answered') : ' - Not answered'}`}
           >
             {isCurrent && (
-              <span className="text-[12px] text-white leading-none">
+              <span className="text-xs text-white leading-none">
                 {index + 1}
               </span>
             )}

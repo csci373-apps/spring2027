@@ -81,7 +81,7 @@ export default function AssignmentsContent({ assignments, metadata, quickLinks }
         {isDraft ? (
           <div className={`${rowClass} flex-1`}>
             <span className="text-sm font-bold text-bulldog">{assignmentLabel(item)}</span>
-            <span className="col-start-1 row-start-2 text-[15px] font-semibold sm:col-start-2 sm:row-start-1">{item.title}</span>
+            <span className="col-start-1 row-start-2 text-sm font-semibold sm:col-start-2 sm:row-start-1">{item.title}</span>
             <span className="row-start-3 text-sm text-muted sm:col-start-3 sm:row-start-1 sm:text-right">
               {item.due_date ? formatDate(item.due_date) : 'Date not posted'}
             </span>
@@ -90,7 +90,7 @@ export default function AssignmentsContent({ assignments, metadata, quickLinks }
         ) : (
           <Link href={href} className={`${rowClass} flex-1 ${isChecked ? 'line-through' : ''}`} {...(item.external_url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             <span className="text-sm font-bold text-bulldog">{assignmentLabel(item)}</span>
-            <span className="col-start-1 row-start-2 text-[15px] font-semibold sm:col-start-2 sm:row-start-1">{item.title}</span>
+            <span className="col-start-1 row-start-2 text-sm font-semibold sm:col-start-2 sm:row-start-1">{item.title}</span>
             <span className="row-start-3 text-sm text-muted sm:col-start-3 sm:row-start-1 sm:text-right">
               {item.due_date ? <time dateTime={item.due_date}>{formatDate(item.due_date)}</time> : 'Date not posted'}
             </span>
@@ -112,9 +112,9 @@ export default function AssignmentsContent({ assignments, metadata, quickLinks }
         icon="check"
       />
 
-      <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">Submit in Canvas by 11:59 p.m. Eastern unless the instructions specify otherwise.</p>
+      <p className="mt-5 max-w-3xl text-body text-muted">Submit in Canvas by 11:59 p.m. Eastern unless the instructions specify otherwise.</p>
 
-      <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_290px]">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_var(--sidebar-width)]">
         <TabbedList
           id="assignment"
           title="Assignment list"

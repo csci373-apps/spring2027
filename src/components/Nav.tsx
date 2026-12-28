@@ -14,7 +14,6 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
   const [mounted, setMounted] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const isDark = useDarkMode();
-  const [isToggleHovered, setIsToggleHovered] = useState(false);
   const courseConfig = getCourseConfig();
   const navItems = getNavConfig();
   
@@ -123,8 +122,6 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
           {/* Dark Mode Toggle */}
           <button
             onClick={toggleDarkMode}
-            onMouseEnter={() => setIsToggleHovered(true)}
-            onMouseLeave={() => setIsToggleHovered(false)}
             className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors focus:outline-none"
             aria-label="Toggle dark mode"
           >
@@ -135,7 +132,7 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                style={isDark ? (isToggleHovered ? { color: '#1f2937' } : { color: '#f3f4f6' }) : undefined}
+                style={isDark ? { color: '#f3f4f6' } : undefined}
               >
                 <path
                   strokeLinecap="round"
@@ -171,8 +168,6 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
           {/* Dark Mode Toggle */}
           <button
             onClick={toggleDarkMode}
-            onMouseEnter={() => setIsToggleHovered(true)}
-            onMouseLeave={() => setIsToggleHovered(false)}
             className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors focus:outline-none"
             aria-label="Toggle dark mode"
           >
@@ -183,7 +178,7 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                style={isDark ? (isToggleHovered ? { color: '#1f2937' } : { color: '#f3f4f6' }) : undefined}
+                style={isDark ? { color: '#f3f4f6' } : undefined}
               >
                 <path
                   strokeLinecap="round"
@@ -199,7 +194,7 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                style={isDark ? (isToggleHovered ? { color: '#1f2937' } : { color: '#f3f4f6' }) : undefined}
+                style={isDark ? { color: '#f3f4f6' } : undefined}
               >
                 <path
                   strokeLinecap="round"

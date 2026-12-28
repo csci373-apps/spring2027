@@ -291,10 +291,10 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
       />
 
       <section aria-label="Course schedule" className="mt-10">
-        <p className="!mb-6 max-w-3xl text-sm leading-relaxed text-muted">
+        <p className="!mb-6 max-w-3xl text-body text-muted">
           This schedule is subject to change. Check back here for updates throughout the semester, and watch Canvas for announcements about any changes to class meetings, readings, or deadlines.
         </p>
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-8">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_var(--sidebar-width)] lg:gap-8">
           <nav aria-label="Jump to module" className="border border-line bg-white p-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1 dark:bg-[#12202e]">
             <ul className="grid gap-0.5 sm:grid-cols-2 lg:grid-cols-1">
               {featuredWeek && (
@@ -302,14 +302,14 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                   <button
                     type="button"
                     onClick={() => goToWeek(featuredWeek)}
-                    className="flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-[0.5rem] bg-navy px-4 py-3 text-left text-[15px] font-bold text-white shadow-sm transition-colors hover:bg-[#003d7a] dark:bg-[#8fb4ea] dark:text-[#0d1620] dark:hover:bg-[#a9c6ef]"
+                    className="flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-[0.5rem] bg-navy px-4 py-3 text-left text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#003d7a] dark:bg-[#8fb4ea] dark:text-[#0d1620] dark:hover:bg-[#a9c6ef]"
                   >
                     <ScheduleIcon name="calendar" size={18} className="shrink-0" />
                     <span className="flex-1">{jumpWeekLabel}</span>
                     <ScheduleIcon name="arrowDown" size={16} className="shrink-0" />
                   </button>
                   {featuredWeek.dateRange && (
-                    <div className="mt-2 text-center text-[15px] text-muted">{featuredWeek.dateRange}</div>
+                    <div className="mt-2 text-center text-sm text-muted">{featuredWeek.dateRange}</div>
                   )}
                 </li>
               )}
@@ -317,7 +317,7 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                 <li key={topic.id}>
                   <a
                     href={`#module-${topic.id}`}
-                    className={`flex min-h-12 items-center gap-3 px-2 py-1.5 text-[15px] font-bold leading-snug text-bulldog transition-colors hover:bg-blue-wash ${
+                    className={`flex min-h-12 items-center gap-3 px-2 py-1.5 text-sm font-bold leading-snug text-bulldog transition-colors hover:bg-blue-wash ${
                       featuredModuleIndex === index ? 'bg-blue-wash' : ''
                     }`}
                   >
@@ -333,7 +333,7 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
               <button
                 type="button"
                 onClick={handleToggleAll}
-                className="flex min-h-12 w-full cursor-pointer items-center justify-start gap-2.5 border border-line bg-white px-2.5 text-left text-[15px] font-bold text-bulldog transition-colors hover:bg-blue-wash dark:bg-[#12202e]"
+                className="flex min-h-12 w-full cursor-pointer items-center justify-start gap-2.5 border border-line bg-white px-2.5 text-left text-sm font-bold text-bulldog transition-colors hover:bg-blue-wash dark:bg-[#12202e]"
               >
                 <span
                   aria-hidden="true"
@@ -341,10 +341,10 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                 >
                   <span className="relative flex h-4 w-4 flex-col items-center justify-center">
                     <i
-                      className={`fa-solid text-[0.7rem] leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-down' : 'fa-chevron-up'}`}
+                      className={`fa-solid text-xs leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-down' : 'fa-chevron-up'}`}
                     />
                     <i
-                      className={`fa-solid -mt-0.5 text-[0.7rem] leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-up' : 'fa-chevron-down'}`}
+                      className={`fa-solid -mt-0.5 text-xs leading-none transition-transform duration-300 ${isExpandedAll ? 'fa-chevron-up' : 'fa-chevron-down'}`}
                     />
                   </span>
                 </span>
@@ -401,11 +401,11 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                           <span className="relative flex h-4 w-4 flex-col items-center justify-center">
                             <i
                               aria-hidden="true"
-                              className={`fa-solid text-[0.7rem] leading-none transition-transform duration-300 ${isModuleExpanded ? 'fa-chevron-down' : 'fa-chevron-up'}`}
+                              className={`fa-solid text-xs leading-none transition-transform duration-300 ${isModuleExpanded ? 'fa-chevron-down' : 'fa-chevron-up'}`}
                             />
                             <i
                               aria-hidden="true"
-                              className={`fa-solid -mt-0.5 text-[0.7rem] leading-none transition-transform duration-300 ${isModuleExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}`}
+                              className={`fa-solid -mt-0.5 text-xs leading-none transition-transform duration-300 ${isModuleExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}`}
                             />
                           </span>
                         </button>

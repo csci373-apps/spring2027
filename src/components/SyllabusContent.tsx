@@ -8,7 +8,7 @@ import type { QuizData } from '@/lib/markdown';
 import { glanceValue, ParsedSyllabus } from '@/lib/syllabus';
 
 const panel = 'rounded-2xl border border-line bg-white dark:bg-[#12202e]';
-const heading = 'font-display text-[24px] leading-tight font-extrabold tracking-tight';
+const heading = 'font-display text-2xl leading-tight font-extrabold tracking-tight';
 const linkClass = 'inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-bold text-bulldog hover:underline';
 
 function extractEmail(text: string): string | undefined {
@@ -61,14 +61,14 @@ export default function SyllabusContent({ parsed, quizData }: SyllabusContentPro
           <dl className="mt-4 grid gap-4 sm:grid-cols-3">
             {glanceCards.map((card) => (
               <div key={card.label} className="rounded-xl bg-sage-cell p-3.5">
-                <dt className="text-sm font-bold text-sage-text">{card.label}</dt>
-                <dd className="mt-1 text-sm font-normal">{card.primary}</dd>
+                <dt className="text-small font-bold text-sage-text">{card.label}</dt>
+                <dd className="mt-1 text-small font-normal">{card.primary}</dd>
                 {card.email ? (
                   <dd>
                     <a className={`${linkClass} !min-h-0 break-all font-normal`} href={`mailto:${card.email}`}>{card.email}</a>
                   </dd>
                 ) : card.secondary ? (
-                  <dd className="mt-1 text-sm text-muted">{card.secondary}</dd>
+                  <dd className="mt-1 text-small text-muted">{card.secondary}</dd>
                 ) : null}
               </div>
             ))}
@@ -76,7 +76,7 @@ export default function SyllabusContent({ parsed, quizData }: SyllabusContentPro
         </section>
       )}
 
-      <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_290px]">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_var(--sidebar-width)]">
         {parsed.sections.length > 0 && (
           <nav aria-label="On this page" data-toc="true" className="overflow-hidden rounded-2xl border border-line bg-white dark:bg-[#12202e] lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1">
             <div className="flex items-center gap-2 border-b border-line bg-sage-cell px-4 py-3">
@@ -106,7 +106,7 @@ export default function SyllabusContent({ parsed, quizData }: SyllabusContentPro
               className={`${panel} scroll-mt-24 p-5 sm:p-6`}
             >
               <h2 id={`${section.id}-heading`} className={heading}>{section.title}</h2>
-              <div className="course-prose syllabus-prose mt-3 text-sm leading-relaxed text-muted">
+              <div className="course-prose syllabus-prose mt-3">
                 <MarkdownContent content={section.html} />
               </div>
             </section>

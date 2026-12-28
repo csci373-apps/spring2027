@@ -59,10 +59,10 @@ export default function ExpandableSectionHeading({
       >
         <span className="relative inline-flex flex-col items-center justify-center">
           <i
-            className={`fa-solid text-[0.8rem] leading-none transition-transform duration-300 ${isExpanded ? 'fa-chevron-down' : 'fa-chevron-up'}`}
+            className={`fa-solid text-xs leading-none transition-transform duration-300 ${isExpanded ? 'fa-chevron-down' : 'fa-chevron-up'}`}
           />
           <i
-            className={`fa-solid text-[0.8rem] leading-none -mt-0.5 transition-transform duration-300 ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}`}
+            className={`fa-solid text-xs leading-none -mt-0.5 transition-transform duration-300 ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'}`}
           />
         </span>
       </button>

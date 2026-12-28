@@ -34,7 +34,7 @@ export default function QuickLinks({ metadata, links }: QuickLinksProps) {
           ))}
         </ul>
         {officeHours && (
-          <div className="mt-3 border-t border-line px-2 pt-3 text-[0.925rem] leading-snug">
+          <div className="mt-3 border-t border-line px-2 pt-3 text-sm leading-snug">
             <div className="font-bold text-bulldog">Office hours</div>
             <div className="mt-1 text-muted">
               {officeHours.days}, {officeHours.time}

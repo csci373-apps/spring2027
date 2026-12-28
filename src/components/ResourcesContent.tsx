@@ -42,7 +42,7 @@ export default function ResourcesContent({ groups }: { groups: CourseResourceGro
         icon="layers"
       />
 
-      <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">Browse by topic or search for the resource you need.</p>
+      <p className="mt-5 max-w-3xl text-body text-muted">Browse by topic or search for the resource you need.</p>
 
       <section aria-labelledby="resource-library" className="mt-5">
         <div className={`${panel} space-y-3 p-4 sm:p-5`}>

@@ -56,7 +56,7 @@ export default async function ResourcePage({ params }: PageProps) {
 
     return (
       <CoursePageLayout>
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_290px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_var(--sidebar-width)]">
           {showToc && (
             <nav aria-label="On this page" data-toc="true" className="overflow-hidden rounded-2xl border border-line bg-white dark:bg-[#12202e] lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1">
               <div className="flex items-center gap-2 border-b border-line bg-blue-wash px-4 py-3 dark:bg-[#183047]">
@@ -89,7 +89,7 @@ export default async function ResourcePage({ params }: PageProps) {
               </h1>
               {excerpt && <div className="mt-3 text-sm text-muted">{excerpt}</div>}
               {introHtml && (
-                <div className="course-prose mt-5 text-[15px] leading-relaxed text-muted">
+                <div className="course-prose mt-5 text-sm leading-relaxed text-muted">
                   <MarkdownContent content={introHtml} />
                 </div>
               )}
@@ -114,7 +114,7 @@ export default async function ResourcePage({ params }: PageProps) {
                   </h2>
                 </div>
                 {section.html && (
-                  <div className="course-prose mt-4 text-[15px] leading-relaxed text-muted">
+                  <div className="course-prose mt-4 text-sm leading-relaxed text-muted">
                     <MarkdownContent content={section.html} />
                   </div>
                 )}

@@ -85,7 +85,7 @@ export default function QuizzesContent({ quizzes, metadata, quickLinks }: Quizze
           {quiz.weekNumber && quiz.weekNumber > 0 ? `Week ${quiz.weekNumber}` : 'Quiz'}
         </span>
         <span className="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
-          <span className="block text-[15px] font-semibold">{quiz.quizName}</span>
+          <span className="block text-sm font-semibold">{quiz.quizName}</span>
           {quiz.quizData && (
             <span className="block text-sm text-muted">
               {quiz.quizData.questions.length} {quiz.quizData.questions.length === 1 ? 'question' : 'questions'}
@@ -132,9 +132,9 @@ export default function QuizzesContent({ quizzes, metadata, quickLinks }: Quizze
         icon="layers"
       />
 
-      <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">Your most recent score is saved in this browser, and you can retake any quiz.</p>
+      <p className="mt-5 max-w-3xl text-body text-muted">Your most recent score is saved in this browser, and you can retake any quiz.</p>
 
-      <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_290px]">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_var(--sidebar-width)]">
         <TabbedList
           id="quiz"
           title="Quiz list"
