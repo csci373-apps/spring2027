@@ -1,0 +1,26 @@
+[
+  {
+    "href": "/",
+    "label": "Home"
+  },
+  {
+    "href": "/",
+    "label": "Schedule"
+  },
+  {
+    "href": "/syllabus",
+    "label": "Syllabus"
+  },
+  {
+    "href": "/assignments",
+    "label": "Assignments"
+  },
+  {
+    "href": "/quizzes",
+    "label": "Quizzes"
+  },
+  {
+    "href": "/resources",
+    "label": "Resources"
+  }
+]
