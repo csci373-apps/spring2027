@@ -1,6 +1,6 @@
 ---
 title: "Domain Modeling"
-start_date: "2026-01-29"
+start_date: "2027-01-28"
 type: "activity"
 draft: 0
 heading_max_level: 3
@@ -211,7 +211,7 @@ Ask yourself two questions:
 If you want some practice with querying, create a file called `sqa_practice.py` inside of your `backend` directory and paste in the code shown below. To run this code:
 
 ```bash
-docker exec -it tma_backend poetry run python sqa_practice.py
+docker exec -it app_backend poetry run python sqa_practice.py
 ```
 
 ### Sample SQLAlchemy Code
@@ -226,7 +226,7 @@ To run this script:
     poetry run python tester.py
 
 Or if you're in Docker:
-    docker exec -it tma_backend python tester.py
+    docker exec -it app_backend python tester.py
 """
 
 import asyncio

@@ -1,6 +1,6 @@
 ---
 title: "Pytest Workshop"
-start_date: "2026-01-22"
+start_date: "2027-01-21"
 type: "activity"
 draft: 0
 heading_max_level: 3
@@ -80,7 +80,7 @@ def test_addition():
 
 **Run tests:**
 ```bash
-docker exec -it tma_backend poetry run pytest
+docker exec -it app_backend poetry run pytest
 ```
 
 ### 2.2 Test Structure: Arrange-Act-Assert
@@ -111,7 +111,7 @@ def test_login_success(client, test_user):
 
 ### 2.3 Understanding Fixtures
 
-**Fixtures** are reusable test setup functions that provide test data or resources. They're functions decorated with `@pytest.fixture` that pytest can automatically call and inject into your test functions. The starter code provides these in <a href="https://github.com/csci373-apps/tma-starter-app/blob/main/backend/tests/conftest.py" target="_blank">tests/conftest.py</a>:
+**Fixtures** are reusable test setup functions that provide test data or resources. They're functions decorated with `@pytest.fixture` that pytest can automatically call and inject into your test functions. The starter code provides these in <a href="https://github.com/csci373-apps/starter-app/blob/main/backend/tests/conftest.py" target="_blank">tests/conftest.py</a>:
 
 - `client`: HTTP client for making requests
 - `test_db`: Test database (fresh for each test)
@@ -129,7 +129,7 @@ def test_something(client, auth_headers, admin_user):
 
 ### 2.4 Reading Existing Tests
 
-**Look at <a href="https://github.com/csci373-apps/tma-starter-app/blob/main/backend/tests/test_users.py" target="_blank">tests/test_users.py</a>** - it shows the pattern:
+**Look at <a href="https://github.com/csci373-apps/starter-app/blob/main/backend/tests/test_users.py" target="_blank">tests/test_users.py</a>** - it shows the pattern:
 - How to structure tests
 - How to use fixtures
 - How to test success and failure cases

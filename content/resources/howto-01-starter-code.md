@@ -7,7 +7,7 @@ quicklink: 1
 heading_max_level: 3
 ---
 
-The goal of the starter code is to provide a foundation for the Three Moves Ahead health application, including authentication, a few API Endpoints and starter web / mobile screens, and development tooling. You all will design and build the rest!
+The goal of the starter code is to provide a foundation for the course application, including authentication, a few API Endpoints and starter web / mobile screens, and development tooling. You all will design and build the rest!
 
 ## How the Code is Organized
 
@@ -66,7 +66,7 @@ Single container serves both frontend (static) and backend (FastAPI). Mobile app
 └─────────────────────────────────────────────────────────────┘
                                       │
                                       │ HTTPS
-                                      │ (https://dev.tma.unca.info)
+                                      │ (https://dev.example.unca.info)
                                       │
                                       ▼
 ┌────────────────────────────────────────────────────────────┐
@@ -99,7 +99,7 @@ Single container serves both frontend (static) and backend (FastAPI). Mobile app
                                       ▲
                                       │
                                       │ HTTPS API Calls
-                                      │ (https://dev.tma.unca.info)
+                                      │ (https://dev.example.unca.info)
                                       │
 ┌─────────────────────────────────────────────────────────────┐
 │                    Mobile Users                             │
@@ -127,7 +127,7 @@ Single container serves both frontend (static) and backend (FastAPI). Mobile app
 - CORS middleware configured
 
 **API Endpoints:**
-<a href="https://dev.tma.unca.info/docs" target="_blank">https://dev.tma.unca.info/docs</a>
+<a href="https://dev.example.unca.info/docs" target="_blank">https://dev.example.unca.info/docs</a>
 
 **Database Models:**
 - `User` - User accounts with profile fields
@@ -162,7 +162,7 @@ Single container serves both frontend (static) and backend (FastAPI). Mobile app
 - Form components
 - Navigation components
 
-**Web Demo**: <a href="https://dev.tma.unca.info/" target="_blank">https://dev.tma.unca.info/</a>
+**Web Demo**: <a href="https://dev.example.unca.info/" target="_blank">https://dev.example.unca.info/</a>
 
 ### 3. Mobile App (React Native + Expo)
 
@@ -231,13 +231,13 @@ The following features are intentionally excluded from the starter code and will
 
 ### 2. Initial Setup
 
-1. **ONE member of your team** will fork the base repository, located here: https://github.com/csci373-apps/tma-starter-app. This person will then add the rest of their teammates as collaborators. 
+1. **ONE member of your team** will fork the base repository, located here: https://github.com/csci373-apps/starter-app. This person will then add the rest of their teammates as collaborators. 
 
 1. **Clone the repository:**
    Once everyone on your team has access to your version of the repository, each person will clone it:
    ```bash
-   git clone git@github.com:<teammates_github_handle>/tma-starter-app.git
-   cd tma
+   git clone git@github.com:<teammates_github_handle>/starter-app.git
+   cd starter-app
    ```
 
 1. **Create a new branch:**
@@ -270,7 +270,7 @@ The following features are intentionally excluded from the starter code and will
     After creating your containers, run the test database script to populate your database with fake information (just for testing). You can modify your fake data by navigating to `backend/scripts/sample_data` and editing the relevant CSV files with the data you want.
 
    ```bash
-   docker exec -it tma_backend poetry run python scripts/populate.py --reset
+   docker exec -it app_backend poetry run python scripts/populate.py --reset
    ```
    The `--reset` flag drops all tables and recreates them with fresh data.
 
@@ -338,7 +338,7 @@ For a comprehensive list of development commands, see the [Development Cheatshee
 ## Project Structure
 
 ```sh
-health-app/
+starter-app/
 ├── backend/             # FastAPI backend
 │   ├── models/          # SQLAlchemy models
 │   ├── routes/          # API route handlers

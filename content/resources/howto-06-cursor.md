@@ -19,7 +19,7 @@ Cursor is an AI-powered code editor that understands your entire codebase contex
 
 ## 2. Getting Started
 
-1. Open Cursor in your project directory (`tma-starter-app/mobile`)
+1. Open Cursor in your project directory (`starter-app/mobile`)
 2. Open the AI chat panel and type your prompt
 3. Review the generated code carefully, then iterate by refining your prompt
 
@@ -31,7 +31,7 @@ The `.cursorrules` file provides Cursor with project-specific rules about your t
 
 **Setup:**
 1. Download [the sample template](/spring2026/downloads/cursorrules.md)
-2. Rename it to `.cursorrules` and place it at `tma-starter-app/mobile/.cursorrules`
+2. Rename it to `.cursorrules` and place it at `starter-app/mobile/.cursorrules`
 3. Commit it to your repository so your team shares the same configuration
 
 **Cursor Settings:** Start with defaults. You can adjust model selection, context window, privacy, and code completion in Cursor's settings as needed.
@@ -53,7 +53,7 @@ Create a PostGeneric component in mobile/components/posts/PostGeneric.tsx that:
 
 ## 5. Project-Specific Tips
 
-The `tma-starter-app/mobile` project uses Expo Router (file-based routing), React Native Paper, React Query, TypeScript, and design tokens from `theme.ts`.
+The `starter-app/mobile` project uses Expo Router (file-based routing), React Native Paper, React Query, TypeScript, and design tokens from `theme.ts`.
 
 **Key patterns:**
 - **Expo Router**: Files in `app/` become routes; `[id].tsx` creates dynamic routes; `(tabs)/` are route groups

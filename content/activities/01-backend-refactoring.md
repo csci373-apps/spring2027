@@ -1,6 +1,6 @@
 ---
 title: "Design Principles for Coding"
-start_date: "2026-02-05"
+start_date: "2027-02-04"
 type: "activity"
 draft: 0
 heading_max_level: 3

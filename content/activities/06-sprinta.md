@@ -1,6 +1,6 @@
 ---
 title: "Prototyping Task: Concepts, Roles, and Next Steps"
-start_date: "2026-04-02"
+start_date: "2027-04-01"
 type: "activity"
 draft: 0
 heading_max_level: 3
@@ -70,10 +70,10 @@ A user should be able to upload a video version of their PowerPoint and give it 
 ### 3. Viewer Fancy
 
 #### Goal
-A parent should be able to navigate through slide bullets with synchronized audio.
+An end user should be able to navigate through slide bullets with synchronized audio.
 
 #### Requirements
-1. Parent can click:
+1. User can click:
     - next slide bullet
     - previous slide bullet
 1. Each bullet/slide unit should support audio playback

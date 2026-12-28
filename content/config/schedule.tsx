@@ -114,10 +114,6 @@ const modules: ScheduleModule[] = [
             ],
             "readings": [
               {
-                "citation": "Maitre, N.L., Marra, L., Kjeldsen, W. et al. (2025). A social media-delivered intervention for motor delays: stage-Ib randomized clinical trial and implementation exploration. Pediatr Res.",
-                "url": "https://doi.org/10.1038/s41390-025-04151-5"
-              },
-              {
                 "citation": "Rasmusson, J. (2010). The Agile Samurai. Ch. 1: Agile in a Nutshell.",
                 "url": "https://learning.oreilly.com/library/view/the-agile-samurai/9781680500066/f_0011.html"
               },

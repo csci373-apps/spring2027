@@ -79,7 +79,7 @@ The `eas.json` file is already configured with three build profiles:
 
 - **development**: For development builds with Expo Dev Client
   - Includes simulator builds for iOS
-  - Uses development API URL (`https://dev.tma.unca.info`)
+  - Uses development API URL (`https://dev.example.unca.info`)
   
 - **preview**: For testing on physical devices (not app stores)
   - Creates installable `.apk` files for Android
@@ -87,7 +87,7 @@ The `eas.json` file is already configured with three build profiles:
   
 - **production**: For app store submissions
   - Creates production builds
-  - Uses production API URL (`https://tma.unca.info`)
+  - Uses production API URL (`https://example.unca.info`)
 
 All profiles are configured with Node.js 20.18.0 and the appropriate environment variables.
 

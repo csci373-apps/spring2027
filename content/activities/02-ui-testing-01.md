@@ -1,13 +1,13 @@
 ---
 title: "UI Testing: Introduction"
-start_date: "2026-02-17"
+start_date: "2027-02-16"
 type: "activity"
 draft: 0
 ordering: 1
 heading_max_level: 3
 ---
 
-Today is about writing **useful** tests for a real React + TypeScript codebase (the TMA UI), without turning testing into busywork.
+Today is about writing **useful** tests for a real React + TypeScript codebase (the starter app UI), without turning testing into busywork.
 
 ## 1. Categories of Tests
 Different kinds of code require different approaches to testing. In front-end development with React, there are a few different genres:
@@ -102,17 +102,17 @@ Different kinds of code require different approaches to testing. In front-end de
 
 ## 2. Setup
 
-In the UI repo (`tma-starter-app/ui`):
+In the UI repo (`starter-app/ui`):
 
 ```bash
-docker exec -it tma_frontend npm test
+docker exec -it app_frontend npm test
 ```
 
 Optional:
 
 ```bash
-docker exec -it tma_frontend npm run test:ui
-docker exec -it tma_frontend npm run test:coverage
+docker exec -it app_frontend npm run test:ui
+docker exec -it app_frontend npm run test:coverage
 ```
 
 

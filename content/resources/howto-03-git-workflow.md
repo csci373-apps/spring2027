@@ -52,7 +52,7 @@ Adds contract-level tests for the login endpoint (`POST /api/auth/login`).
 This addresses HW1 requirement to write tests for 3 existing endpoints. The login endpoint is a critical authentication path that needs test coverage.
 
 ## How to Test
-1. Run `docker exec -it tma_backend poetry run pytest tests/test_auth.py::test_login_success`
+1. Run `docker exec -it app_backend poetry run pytest tests/test_auth.py::test_login_success`
 2. Verify all tests pass
 
 ## Related
@@ -226,7 +226,7 @@ Before pushing your branch, clean up your commit history.
 In Phase 1:
 - One team member forks the starter repository
 - All team members are added as collaborators on that fork
-- Everyone clones from the same fork: `git clone git@github.com:TEAM_MEMBER_USERNAME/health-app.git`
+- Everyone clones from the same fork: `git clone git@github.com:TEAM_MEMBER_USERNAME/starter-app.git`
 - Everyone pushes to the same fork
 - All PRs are created in the team's fork
 

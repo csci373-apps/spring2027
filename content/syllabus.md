@@ -1,17 +1,10 @@
 ---
 title: "Syllabus: Industry Team Project"
-date: "2025-08-26"
+date: "2027-01-12"
 heading_max_level: 3
 ---
 
-<table>
-  <tr><td><strong>Course</strong></td><td>MSER 521: Visualizing and Communicating Data</td></tr>
-  <tr><td><strong>Instructor</strong></td><td>Dr. Sarah Van Wart (svanwart@unca.edu)</td></tr>
-  <tr><td><strong>Credits</strong></td><td>3 Credit Hours</td></tr>
-  <tr><td><strong>Time & Location</strong></td><td>Tu/Th, 3:15-4:55PM in Zeis Hall, Rm. 203</td></tr>
-  <tr><td><strong>Office Hours</strong></td><td>Mon, Wed & Fri, 2:30 - 3:30 PM (or by appointment) In Rhoades-Robinson, Rm. 220</td></tr>
-</table>
-
+{% course-info %}
 
 ## 1. Course Philosophy
 
@@ -59,28 +52,20 @@ This phase emphasizes:
 
 ## 3. Client & Project Context
 
-In this course, students will collaborate with a real-world client focused on supporting parents of young children with motor delays.
+In this course, students will collaborate with a real-world client to design and build a software product that meets their needs. The client and project are introduced in the first weeks of the semester.
 
-The project focuses on building a cross-platform application (web and mobile) using PostgreSQL, FastAPI, React, and React Native. We will be supporting two groups of users:
+Whatever the project, teams will build a cross-platform application (web and mobile) using PostgreSQL, FastAPI, React, and React Native, and will work with a shared codebase. Early in the semester, teams work with the client to:
 
-1. **Parents & Caregivers**, whose need to:
-    - Understand evidence-based exercises and activities,
-    - Learn how and why specific approaches support motor development, and
-    - Access structured, trustworthy guidance outside of clinical settings
-
-1. **Clinicians**, who need to: 
-    - Design new courses and modules (including authoring quizzes, and uploading images, files, videos and other content),
-    - Manage and monitor parent groups as they take the course(s) (cohort model), and 
-    - Monitor and track parents' progress through the content quickly and easily
-
-This work is conducted in collaboration with **Emory University** and **Appalachian State University**, drawing on interdisciplinary expertise in child development, physical therapy, and education.
+1. **Identify stakeholders**: who will use, manage, or be affected by the product,
+1. **Understand their needs**: what each group needs to accomplish, learn, or decide, and what gets in their way, and
+1. **Define scope and priorities**: which user journeys and features deliver the most value within the time available.
 
 The client context introduces **authentic constraints**:
 - Requirements evolve as understanding deepens
 - Design decisions must account for accessibility and clarity
 - Technical choices must support maintainability and long-term use
 
-Students are expected to approach this work with professionalism, empathy, and respect for the population the software is intended to support.
+Students are expected to approach this work with professionalism, empathy, and respect for the people the software is intended to support.
 
 ## 4. Learning Objectives
 

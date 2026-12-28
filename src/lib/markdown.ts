@@ -7,6 +7,7 @@ import gfm from 'remark-gfm';
 import highlight from 'remark-highlight.js';
 import smartypants from 'remark-smartypants';
 import { preprocessCheckboxes, postprocessCheckboxes } from './markdown-checkboxes';
+import { expandCourseInfoTag } from './markdown-course-info';
 import { preprocessMarkdownTags, parseCollapsibleHeadingsOption, injectAutoCollapsibleMarkers } from './markdown-tags';
 import { prefixRootRelativeUrls } from './base-path';
 import { expandReadingsTags } from './markdown-readings';
@@ -191,6 +192,7 @@ export async function getPostData(id: string, subdirectory?: string): Promise<Po
   let markdownContent = ensureGfmTables(matterResult.content);
 
   markdownContent = expandReadingsTags(markdownContent);
+  markdownContent = expandCourseInfoTag(markdownContent);
 
   // Pre-process custom markdown tags (e.g. {% no-copy %}, {% collapsible %})
   // This rewrites them into HTML comments that the HTML post-processors understand

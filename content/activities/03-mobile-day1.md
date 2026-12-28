@@ -1,6 +1,6 @@
 ---
 title: "React Native + Expo"
-start_date: "2026-02-19"
+start_date: "2027-02-18"
 type: "activity"
 draft: 0
 ---

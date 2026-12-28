@@ -1,6 +1,6 @@
 ---
 title: "AI Coding Tools I - Introduction & Practice"
-start_date: "2026-02-24"
+start_date: "2027-02-23"
 type: "activity"
 draft: 0
 heading_max_level: 3
@@ -15,7 +15,7 @@ heading_max_level: 3
 
 ## Setup
 
-Work in `tma-starter-app/mobile`.
+Work in `starter-app/mobile`.
 
 - Run the app (Expo dev server)
 - Open these files in Cursor:
@@ -35,7 +35,7 @@ Create a component that shows progress across 9 modules
 **Prompt 2 (add file path + stack):**
 
 ```text
-In tma-starter-app/mobile, create a component at mobile/components/demo/ModuleProgressCard.tsx that:
+In starter-app/mobile, create a component at mobile/components/demo/ModuleProgressCard.tsx that:
 - Uses React Native Paper components (Card, Text, ProgressBar)
 - Shows progress across 9 modules
 ```
@@ -69,19 +69,19 @@ Add a new “details” card to the existing Profile screen.
   - Username
   - Email
   - First/Last name
-  - Child name
-  - Child DOB
+  - Organization
+  - Bio
 - If `user` is null, handle it gracefully (return `null` or show a simple message)
 
 ### Prompt A (create the component)
 
 ```text
-In tma-starter-app/mobile, create mobile/components/profile/UserProfileDetailsCard.tsx.
+In starter-app/mobile, create mobile/components/profile/UserProfileDetailsCard.tsx.
 
 It should:
 - Use React Native Paper (Card, Text)
 - Use useAuth() from mobile/contexts/AuthContext.tsx
-- Display 3–5 user fields (username, email, first/last name, child info if present)
+- Display 3–5 user fields (username, email, first/last name, organization if present)
 - Use design tokens from theme.ts for spacing
 - No any types
 

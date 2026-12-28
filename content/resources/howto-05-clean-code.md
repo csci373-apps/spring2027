@@ -290,13 +290,13 @@ def update_user_email(user, new_email):
 ### Refactoring workflow
 ```bash
 # 1. Run tests to establish baseline
-docker exec -it tma_backend poetry run pytest -v
+docker exec -it app_backend poetry run pytest -v
 
 # 2. Make small refactoring change
 # (extract one function, rename one variable, etc.)
 
 # 3. Run tests again
-docker exec -it tma_backend poetry run pytest -v
+docker exec -it app_backend poetry run pytest -v
 
 # 4. If tests pass, commit and continue
 # If tests fail, fix the issue before proceeding

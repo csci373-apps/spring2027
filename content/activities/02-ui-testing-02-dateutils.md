@@ -1,6 +1,6 @@
 ---
 title: "UI Testing: DateUtils (unit tests)"
-start_date: "2026-02-17"
+start_date: "2027-02-16"
 type: "activity"
 draft: 0
 ordering: 2
@@ -19,7 +19,7 @@ Add solid unit test coverage for:
 From `ui/`:
 
 ```bash
-docker exec -it tma_frontend npm test
+docker exec -it app_frontend npm test
 ```
 
 ## 1. Open the file you’re testing
@@ -111,7 +111,7 @@ Add tests like:
 ## 6. Run and iterate
 
 ```bash
-docker exec -it tma_frontend npm test
+docker exec -it app_frontend npm test
 ```
 
 If a test fails because of boundary conditions (minutes/hours), adjust the inputs so they’re clearly inside the intended bucket.

@@ -1,5 +1,6 @@
 {
   "quizName": "Cheatsheet",
+  "start_date": "2027-01-19",
   "questions": [
     {
       "id": "q1",
@@ -27,7 +28,7 @@
     },
     {
       "id": "q3",
-      "question": "What do the `-it` flags do in `docker exec -it tma_backend bash`?",
+      "question": "What do the `-it` flags do in `docker exec -it app_backend bash`?",
       "options": [
         "They make the command run faster",
         "They provide an interactive terminal, allowing you to type commands and see output in real-time",

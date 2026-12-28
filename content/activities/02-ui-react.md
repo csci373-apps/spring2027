@@ -1,6 +1,6 @@
 ---
 title: "React Architecture"
-start_date: "2026-02-10"
+start_date: "2027-02-09"
 type: "activity"
 draft: 0
 heading_max_level: 3

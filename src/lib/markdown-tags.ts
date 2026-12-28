@@ -5,6 +5,7 @@
  *   - {% collapsible %} / {% collapsible closed %}
  *   - {% expand-all %} / {% expand-all closed %}
  *   - {% no-copy %}
+ *   - {% course-info %} (expanded in markdown-course-info.ts into a table of course details from course.json + metadata.md)
  *   - {% readings YYYY-MM-DD %} (expanded in markdown-readings.ts into the MeetingReadings component)
  *   - {: .class #id } (Kramdown-style inline attribute lists)
  *

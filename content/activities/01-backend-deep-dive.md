@@ -1,6 +1,6 @@
 ---
 title: "Backend Deep Dive"
-start_date: "2026-01-20"
+start_date: "2027-01-19"
 type: "activity"
 draft: 0
 heading_max_level: 3
@@ -80,9 +80,8 @@ class UserBase(BaseModel):
     email: EmailStr
     first_name: Optional[str] = None
     last_name: Optional[str] = None
-    child_name: Optional[str] = None
-    child_sex_assigned_at_birth: Optional[str] = None
-    child_dob: Optional[date] = None
+    organization: Optional[str] = None
+    bio: Optional[str] = None
     avatar_url: Optional[str] = None
 
 class UserCreate(UserBase):

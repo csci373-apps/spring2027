@@ -1,6 +1,6 @@
 ---
 title: "Feedback Session: User Testing and Reflection"
-start_date: "2026-04-07"
+start_date: "2027-04-06"
 type: "activity"
 draft: 0
 heading_max_level: 3
@@ -26,7 +26,7 @@ Tell your tester:
 
 Examples:
 
-- "You are a parent trying to complete today's activities."
+- "You are a user trying to complete today's tasks."
 - "You are an admin trying to create a new content block for a module."
 
 ### Conduct the test

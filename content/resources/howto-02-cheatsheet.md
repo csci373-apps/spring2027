@@ -53,13 +53,13 @@ docker compose up --build -d frontend
 
 ```bash
 # Access backend container shell
-docker exec -it tma_backend bash
+docker exec -it app_backend bash
 
 # Access frontend container shell
-docker exec -it tma_frontend bash
+docker exec -it app_frontend bash
 
 # Access database container shell
-docker exec -it tma_db bash
+docker exec -it app_db bash
 ```
 
 ## 2. Database Commands
@@ -68,17 +68,17 @@ docker exec -it tma_db bash
 
 ```bash
 # Reset and populate database (drops all tables, recreates with fresh data)
-docker exec -it tma_backend poetry run python scripts/populate.py --reset
+docker exec -it app_backend poetry run python scripts/populate.py --reset
 
 # Append to existing database (doesn't drop tables)
-docker exec -it tma_backend poetry run python scripts/populate.py
+docker exec -it app_backend poetry run python scripts/populate.py
 ```
 
 ### 2.2. Database Access
 
 ```bash
 # Connect to PostgreSQL via psql
-docker exec -it tma_db psql -U postgres -d tma_db
+docker exec -it app_db psql -U postgres -d app_db
 ```
 
 ### 2.3. Database Queries
@@ -115,13 +115,13 @@ JOIN groups g ON ug.group_id = g.id;
 
 ```bash
 # Run a single SQL query without entering psql
-docker exec -it tma_db psql -U postgres -d tma_db -c "SELECT COUNT(*) FROM users;"
+docker exec -it app_db psql -U postgres -d app_db -c "SELECT COUNT(*) FROM users;"
 
 # List all tables
-docker exec -it tma_db psql -U postgres -d tma_db -c "\dt"
+docker exec -it app_db psql -U postgres -d app_db -c "\dt"
 
 # Query users table
-docker exec -it tma_db psql -U postgres -d tma_db -c "SELECT username, email FROM users LIMIT 5;"
+docker exec -it app_db psql -U postgres -d app_db -c "SELECT username, email FROM users LIMIT 5;"
 ```
 
 ## 3. Backend Commands (Python)
@@ -130,26 +130,26 @@ docker exec -it tma_db psql -U postgres -d tma_db -c "SELECT username, email FRO
 
 ```bash
 # Check formatting (no changes) - uses flake8, isort, black
-docker exec -it tma_backend bash scripts/check.sh
+docker exec -it app_backend bash scripts/check.sh
 
 # Auto-fix formatting and linting - uses isort, black
-docker exec -it tma_backend bash scripts/fix.sh
+docker exec -it app_backend bash scripts/fix.sh
 ```
 
 ### 3.2. Testing
 
 ```bash
 # Run all backend tests
-docker exec -it tma_backend poetry run pytest
+docker exec -it app_backend poetry run pytest
 
 # Run tests with verbose output
-docker exec -it tma_backend poetry run pytest -v
+docker exec -it app_backend poetry run pytest -v
 
 # Run specific test file
-docker exec -it tma_backend poetry run pytest tests/path/to/test_file.py
+docker exec -it app_backend poetry run pytest tests/path/to/test_file.py
 
 # Run tests with coverage
-docker exec -it tma_backend poetry run pytest --cov
+docker exec -it app_backend poetry run pytest --cov
 ```
 
 ## 4. Frontend Commands (React/TypeScript)
@@ -158,11 +158,11 @@ docker exec -it tma_backend poetry run pytest --cov
 
 ```bash
 # Check for linting, formatting, and typescript errors (no changes)
-docker exec -it tma_frontend npm run check
+docker exec -it app_frontend npm run check
 
 # Auto-fix linting and formatting 
 # (fix will only fix the simplest problems...most will need to be resolved manually)
-docker exec -it tma_frontend npm run fix
+docker exec -it app_frontend npm run fix
 ```
 
 ### 4.2. Linting and Formatting: Individual Tools
@@ -170,30 +170,30 @@ docker exec -it tma_frontend npm run fix
 ```bash
 # Individual tools:
 # Check linting (won't fix anything...a read-only command)
-docker exec -it tma_frontend npm run lint:check
+docker exec -it app_frontend npm run lint:check
 
 # Fix linting issues
 # Fix will only fix the simplest problems...most will need to be resolved manually.
-docker exec -it tma_frontend npm run lint:fix
+docker exec -it app_frontend npm run lint:fix
 
 # Format code
-docker exec -it tma_frontend npm run format:fix
+docker exec -it app_frontend npm run format:fix
 
 # Check formatting (no changes)
-docker exec -it tma_frontend npm run format:check
+docker exec -it app_frontend npm run format:check
 
 # Type checking
-docker exec -it tma_frontend npm run type-check
+docker exec -it app_frontend npm run type-check
 ```
 
 ### 4.3. Testing
 
 ```bash
 # Run frontend tests
-docker exec -it tma_frontend npm run test:verbose
+docker exec -it app_frontend npm run test:verbose
 
 # Run tests in watch mode
-docker exec -it tma_frontend npm run test:watch
+docker exec -it app_frontend npm run test:watch
 ```
 
 ## 5. Mobile App Commands (React Native/Expo)
@@ -281,19 +281,19 @@ npm run test
 **Format & test the backend:**
 ```bash
 # Auto-fix formatting (note that you will have to make some changes manually)
-docker exec -it tma_backend bash scripts/fix.sh
+docker exec -it app_backend bash scripts/fix.sh
 
 # Run tests
-docker exec -it tma_backend poetry run pytest
+docker exec -it app_backend poetry run pytest
 ```
 
 **Format & test the frontend:**
 ```bash
 # Auto-fix linting and formatting
-docker exec -it tma_frontend npm run fix
+docker exec -it app_frontend npm run fix
 
 # Run tests
-docker exec -it tma_frontend npm run test:verbose
+docker exec -it app_frontend npm run test:verbose
 ```
 
 **Format & test the mobile app:**
@@ -319,7 +319,7 @@ docker compose down --rmi all -v --remove-orphans
 docker compose up --build -d
 
 # Populate database
-docker exec -it tma_backend poetry run python scripts/populate.py --reset
+docker exec -it app_backend poetry run python scripts/populate.py --reset
 ```
 
 ### 6.3. View Logs for Debugging

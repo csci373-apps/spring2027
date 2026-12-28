@@ -1,6 +1,6 @@
 {
   "quizName": "Syllabus Quiz",
-  "start_date": "2026-01-13",
+  "start_date": "2027-01-12",
   "questions": [
     {
       "id": "q1",
@@ -44,11 +44,11 @@
       "options": [
         "A social media platform",
         "An e-commerce website",
-        "A cross-platform application supporting parents of young children with motor delays and clinicians",
+        "A cross-platform application built for a real-world client and its stakeholders",
         "A gaming application"
       ],
       "correct": 2,
-      "explanation": "Students will collaborate with a real-world client focused on supporting parents of young children with motor delays. The project involves building a cross-platform application (web and mobile) using PostgreSQL, FastAPI, React, and React Native."
+      "explanation": "Students will collaborate with a real-world client, identifying its stakeholders and their needs. The project involves building a cross-platform application (web and mobile) using PostgreSQL, FastAPI, React, and React Native."
     },
     {
       "id": "q5",

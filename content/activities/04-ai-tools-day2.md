@@ -1,6 +1,6 @@
 ---
 title: "Integrating AI and Coding + HW5 Work"
-start_date: "2026-02-26"
+start_date: "2027-02-25"
 type: "activity"
 draft: 0
 heading_max_level: 3

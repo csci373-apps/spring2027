@@ -1,13 +1,13 @@
 ---
 title: "UI Testing: Cheatsheet (mocks + patterns)"
-start_date: "2026-02-17"
+start_date: "2027-02-16"
 type: "activity"
 draft: 0
 ordering: 5
 heading_max_level: 3
 ---
 
-This is a quick-reference cheatsheet for **Vitest + React Testing Library** in the TMA UI repo (`tma-starter-app/ui`).
+This is a quick-reference cheatsheet for **Vitest + React Testing Library** in the starter app UI repo (`starter-app/ui`).
 
 ## Commands
 

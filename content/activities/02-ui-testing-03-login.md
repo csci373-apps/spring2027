@@ -1,6 +1,6 @@
 ---
 title: "UI Testing: LoginPage (component tests)"
-start_date: "2026-02-17"
+start_date: "2027-02-16"
 type: "activity"
 draft: 0
 ordering: 3
@@ -27,7 +27,7 @@ Add component tests for:
 From `ui/`:
 
 ```bash
-docker exec -it tma_frontend npm test
+docker exec -it app_frontend npm test
 ```
 
 ## 3. Open the page you’re testing
@@ -252,6 +252,6 @@ it('after success: navigates to / after 500ms (stretch)', async () => {
 From `ui/`:
 
 ```bash
-docker exec -it tma_frontend npm test
+docker exec -it app_frontend npm test
 ```
 

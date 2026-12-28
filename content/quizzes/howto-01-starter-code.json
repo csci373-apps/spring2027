@@ -1,6 +1,6 @@
 {
   "quizName": "Starter Code Setup Quiz",
-  "start_date": "2026-01-20",
+  "start_date": "2027-01-19",
   "questions": [
     {
       "id": "q1",
@@ -43,7 +43,7 @@
       "question": "How do you reset the database and seed fresh data in the starter code?",
       "options": [
         "Delete the database files manually",
-        "Run `docker exec -it tma_backend poetry run python scripts/populate.py --reset`",
+        "Run `docker exec -it app_backend poetry run python scripts/populate.py --reset`",
         "Restart Docker containers",
         "Run `npm run reset`"
       ],

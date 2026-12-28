@@ -26,7 +26,7 @@
     },
     {
       "id": "q3",
-      "question": "What do the `-it` flags do in `docker exec -it tma_backend bash`?",
+      "question": "What do the `-it` flags do in `docker exec -it app_backend bash`?",
       "options": [
         "They make the command run faster",
         "They provide an interactive terminal, allowing you to type commands and see output in real-time",
@@ -50,7 +50,7 @@
     },
     {
       "id": "q5",
-      "question": "Why do we use `docker exec -it tma_db psql` instead of running `psql` directly on your machine?",
+      "question": "Why do we use `docker exec -it app_db psql` instead of running `psql` directly on your machine?",
       "options": [
         "It's faster",
         "The database runs inside a Docker container, so we need to execute psql inside that container to connect",
@@ -58,7 +58,7 @@
         "It's just a preference"
       ],
       "correct": 1,
-      "explanation": "Since the database runs inside a Docker container (`tma_db`), you need to execute the `psql` command inside that container to connect. Running `psql` directly on your machine won't work because the database isn't accessible from outside the container by default."
+      "explanation": "Since the database runs inside a Docker container (`app_db`), you need to execute the `psql` command inside that container to connect. Running `psql` directly on your machine won't work because the database isn't accessible from outside the container by default."
     },
     {
       "id": "q6",

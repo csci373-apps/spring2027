@@ -1,6 +1,6 @@
 ---
 title: "Human-Centered Design + Low-Fi Prototyping"
-start_date: "2026-03-02"
+start_date: "2027-03-02"
 type: "activity"
 draft: 0
 ---

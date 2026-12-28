@@ -1,6 +1,6 @@
 ---
 title: "Prototyping Task: Concepts, Roles, and Next Steps"
-start_date: "2026-03-24"
+start_date: "2027-03-23"
 type: "activity"
 draft: 0
 heading_max_level: 3
@@ -89,7 +89,7 @@ Now think about how this workflow changes for different users.
 
 Focus on:
 
-- **Parent view**
+- **End-user view**
 - **Admin view**
 
 Discuss:
@@ -150,7 +150,7 @@ If helpful, phrase tasks like this:
 Be ready to report:
 
 - your two workflow concepts
-- one key difference between the admin and parent views
+- one key difference between the admin and end-user views
 - one task your team can begin right away
 - one thing that is still blocked or uncertain
 
@@ -159,6 +159,6 @@ Be ready to report:
 Before you leave, make sure your team can answer:
 
 1. What two workflow concepts did we explore?
-2. What did we learn from comparing parent and admin views?
+2. What did we learn from comparing end-user and admin views?
 3. What task can we start now, even without the full shared codebase?
 4. What do we need next in order to move into implementation?

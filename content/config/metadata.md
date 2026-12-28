@@ -1,6 +1,18 @@
 ---
-# Course details shown in the Quick links card (Assignments page).
-# Only this front matter is read; the text below it is notes for editors.
+# Course details used across the site: the Quick links card (Assignments page)
+# and the "at a glance" cards + header of the Syllabus. The course name comes
+# from course.json. Only this front matter is read; the text below it is notes.
+
+instructor:
+  name: "Dr. Sarah Van Wart"
+  email: "svanwart@unca.edu"
+
+credits: 3
+
+meetings:
+  days: "Tu/Th"
+  time: "9:55–11:35 a.m."
+  location: "TBA"
 
 canvas_url: "https://unca.instructure.com/courses/34871/assignments"
 

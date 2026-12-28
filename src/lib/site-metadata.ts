@@ -1,41 +1,7 @@
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
 import { getAllPosts } from '@/lib/markdown';
+import { getSiteMetadata, type QuickLink } from '@/lib/metadata';
 
-export interface OfficeHours {
-  days: string;
-  time: string;
-  location?: string;
-  note?: string;
-}
-
-export interface QuickLink {
-  title: string;
-  url: string;
-}
-
-export interface SiteMetadata {
-  canvasUrl?: string;
-  officeHours?: OfficeHours;
-  links: QuickLink[];
-}
-
-const METADATA_FILE = path.join(process.cwd(), 'content', 'config', 'metadata.md');
-
-export function getSiteMetadata(): SiteMetadata {
-  if (!fs.existsSync(METADATA_FILE)) return { links: [] };
-  const data = matter(fs.readFileSync(METADATA_FILE, 'utf8')).data as {
-    canvas_url?: string;
-    office_hours?: OfficeHours;
-    links?: QuickLink[];
-  };
-  return {
-    canvasUrl: data.canvas_url,
-    officeHours: data.office_hours,
-    links: (data.links ?? []).filter((link) => link?.title && link?.url),
-  };
-}
+export * from '@/lib/metadata';
 
 const SECTIONS: { dir?: string; route: (id: string) => string }[] = [
   { route: (id) => `/${id}` },
@@ -58,3 +24,4 @@ export function getQuickLinks(): QuickLink[] {
 
   return [...getSiteMetadata().links, ...pages.map(({ title, url }) => ({ title, url }))];
 }
+

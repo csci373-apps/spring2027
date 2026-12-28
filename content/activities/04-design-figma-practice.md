@@ -1,6 +1,6 @@
 ---
 title: "Figma Practice: Frames, Components, and Auto Layout"
-start_date: "2026-03-19"
+start_date: "2027-03-18"
 type: "activity"
 draft: 0
 heading_max_level: 3

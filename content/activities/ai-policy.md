@@ -1,8 +1,8 @@
 ---
 title: "AI Policy"
-date: "2025-08-26"
+date: "2027-01-12"
 type: "activity"
-due_date: "2025-09-11"
+due_date: "2027-01-21"
 excluded: 1
 ---
 
