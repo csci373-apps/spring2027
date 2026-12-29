@@ -99,7 +99,7 @@ export default function PageHeader({ title, excerpt, type, group, num, includeEx
             {group ? `${group}: ` : ''} {title}
           </h1>
         )}
-        <p className="mt-1 text-lg font-semibold text-sage-deep">{getCourseConfig().courseName}</p>
+        <p className="mt-1 text-lg font-semibold !text-sage-deep">{getCourseConfig().courseName}</p>
         {excerpt && (
           <p className="text-gray-600 dark:text-gray-400 mt-2">{excerpt}</p>
         )}

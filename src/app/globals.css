@@ -2018,6 +2018,7 @@ blockquote.practice,
 
 .course-page .course-prose h2 { font-size: var(--font-size-h2); }
 .course-page .course-prose h3 { font-size: var(--font-size-h3); }
+.course-page .syllabus-prose h3 { font-size: var(--font-size-xl); }
 .course-page .course-prose h4 { font-size: var(--font-size-h4); }
 
 .course-page .course-prose p,

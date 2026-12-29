@@ -321,7 +321,7 @@ export default function ScheduleContent({ topics, assignments }: ScheduleContent
                       featuredModuleIndex === index ? 'bg-blue-wash' : ''
                     }`}
                   >
-                    <span className="inline-flex h-8 w-9 shrink-0 items-center justify-center bg-sage-banner text-xs font-bold tabular-nums text-[#3a4a5a] dark:text-[#b7c4d1]">
+                    <span className="inline-flex h-8 w-9 shrink-0 items-center justify-center bg-sage-deep text-xs font-bold tabular-nums text-sage-on-deep">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     {topic.short || topic.title}
