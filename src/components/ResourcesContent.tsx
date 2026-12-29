@@ -16,7 +16,9 @@ function ExternalArrow() {
   );
 }
 
-export default function ResourcesContent({ groups }: { groups: CourseResourceGroup[] }) {
+export default function ResourcesContent({ groups, hints = [] }: { groups: CourseResourceGroup[]; hints?: string[] }) {
+  const [first, second] = hints;
+  const placeholder = first ? `Try “${first}”${second ? ` or “${second}”` : ''}` : 'Search resources';
   const [query, setQuery] = useState('');
   const [topic, setTopic] = useState('All');
   const search = query.trim().toLowerCase();
@@ -53,7 +55,7 @@ export default function ResourcesContent({ groups }: { groups: CourseResourceGro
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try “Anaconda” or “Tableau”"
+              placeholder={placeholder}
               className={`${field} mt-1 font-normal`}
             />
           </label>

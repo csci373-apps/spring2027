@@ -28,20 +28,20 @@ Because this is a studio course, **learning depends heavily on in-person partici
 
 The course is organized into two main phases:
 
-### Phase 1: Software Design Foundations
+### Phase 1: Systems, Agentic Engineering and Design
 
-In the first half of the semester (Weeks 1 - 8), students will work in small teams using a **shared starter system** provided by the instructors. The goals of this phase are to:
+In the first half of the semester (Weeks 1 - 9), students will work in small teams using a **shared starter system** (accounts, an API, and web and mobile UIs) provided by the instructors. The client is introduced in Week 4. The goals of this phase are to:
 
-- Develop architectural literacy in an existing backend/frontend system
+- Develop architectural literacy in an existing backend/frontend system and understand how all the pieces work together
 - Practice contributing safely using tests and code review
-- Apply software design principles in context
-- Reconnect technical decisions to user needs through design and prototyping
+- Learn to specify, direct, constrain and review AI coding agents, and to decide whether, when and how to use them
+- Build design judgment: stakeholders and journeys, usability and accessibility, prototyping, visual design and design systems
 
 During Phase 1, all teams will work on similar features and problems. This deliberate constraint allows students to focus on **process, coordination, and reasoning**, rather than feature differentiation.
 
 ### Phase 2: Building New Features
 
-In the second half of the semester (Weeks 9 - 15), the class will transition to a **shared codebase** that becomes the "source of truth." During Phase 2, students will form into new teams and work on **distinct vertical feature slices** driven by client needs and sprint planning.
+In the second half of the semester (Weeks 10 - 15), the class will transition to a **shared codebase** that becomes the "source of truth." During Phase 2, students will form into new teams and work on **distinct vertical feature slices** driven by client needs and sprint planning.
 
 This phase emphasizes:
 - Collaboration at scale,
@@ -52,7 +52,7 @@ This phase emphasizes:
 
 ## 3. Client & Project Context
 
-In this course, students will collaborate with a real-world client to design and build a software product that meets their needs. The client and project are introduced in the first weeks of the semester.
+In this course, students will collaborate with a real-world client to design and build a software product that meets their needs. The client and project are introduced in Week 4. Until then, you will work on the shared starter system.
 
 Whatever the project, teams will build a cross-platform application (web and mobile) using PostgreSQL, FastAPI, React, and React Native, and will work with a shared codebase. Early in the semester, teams work with the client to:
 
@@ -88,10 +88,16 @@ The overarching goal of this course is to help students learn how to coordinate 
    - Provide and respond to constructive technical feedback
 
 5. **Integrate design and user-centered thinking into development**
-   - Translate user needs into system behavior
-   - Use low- and high-fidelity prototypes to inform implementation
+   - Translate stakeholder needs into user journeys, information architecture and system behavior
+   - Evaluate designs for usability and accessibility
+   - Use low- and high-fidelity prototypes and a design system to inform implementation
 
-6. **Navigate the software development lifecycle in practice**
+6. **Direct and evaluate AI coding tools responsibly**
+   - Write specifications, tests and context that make AI-assisted work reviewable
+   - Design safeguards, review generated changes critically, and be accountable for everything you submit
+   - Make and defend informed decisions about whether, when and how to use AI tools, and explain your own philosophy and heuristics to a professional audience
+
+7. **Navigate the software development lifecycle in practice**
    - Balance design, implementation, testing, and delivery
    - Adapt to evolving requirements and constraints
 
@@ -102,13 +108,14 @@ Assessment in this course emphasizes **process, reasoning, and collaboration**, 
 
 Grades are based on the following components:
 
-1. **First Half — 33%** 
+1. **First Half (Weeks 1 - 9) — 33%** 
 
     Everyone is working on everything!
-    * Weighted categories (testing, technical implementation, participation, etc.)
+    * Weighted categories (testing, technical implementation, design, participation, etc.)
+    * The individual system-design checkpoint and AI-use declaration
     * Performance reviews (~every two weeks)
 
-1. **Second Half — 67%**
+1. **Second Half (Weeks 10 - 15) — 67%**
 
     Teams are specializing:
 
@@ -128,7 +135,11 @@ The following components are assessed at the **individual level**:
 
 - **Testing Contributions**: Tests you write will be assessed for how well they specify intended behavior and reduce risk, rather than for coverage metrics.
 
-- **Design and SDLC Reflections**: Short written reflections and design artifacts will be assessed based on how clearly they connect decisions to constraints, user needs, and tradeoffs.
+- **Design and SDLC Reflections**: Short written reflections and design artifacts (critiques, journeys, prototypes, design systems) will be assessed based on how clearly they connect decisions to constraints, user needs, and tradeoffs.
+
+- **AI Use and Judgment**: Your PR disclosures of AI assistance, your sprint AI-use retrospectives, your heuristics card, and your final statement of your philosophy on AI in software engineering will be assessed on the quality of your reasoning, specifications, safeguards and verification, **not on whether you used AI tools or how much code they produced**. Students on either track are assessed on the same rubric (see Section 8).
+
+- **Individual Checkpoint**: A whiteboard system design completed without AI tools in Week 4.
 
 These artifacts allow the instructor to evaluate your understanding, effort, and professional practice independently of team dynamics.
 
@@ -205,40 +216,58 @@ This is intended to protect students who are consistently present and contributi
 
 ## 8. Generative AI Policy
 
-The first half of this course aims to help you develop a foundational technical literacy for more complex projects. While generative AI tools can be useful for learning, over-reliance on AI-generated code can inhibit your ability to think critically and make smart decisions -- particularly when you're first learning.For that reason, this policy sets clear boundaries for appropriate AI use **for the first half of the semester**.
+This course has two goals that pull in different directions: you should understand how a system works well enough to reason about it without help, and you should graduate able to work effectively with AI coding tools, because you will be asked how you think about them. By the end of the semester you should be able to explain your own philosophy and heuristics for using, or not using, AI in software engineering, and defend them.
 
+### Principles
 
-### What *Is* Allowed
+- **Independent competency.** You must be able to design, explain and debug the system yourself. Tools augment this skill and do not replace it.
+- **Accountability.** You are responsible for everything you submit, whoever or whatever produced it. You must be able to explain and defend every line.
+- **Transparency.** Pull requests disclose any AI assistance and how you validated the result.
+- **Privacy and security.** Do not put confidential client data, credentials, or sensitive personal information into AI services the course has not approved. Verify dependencies and generated code before running them.
+- **Equity.** No student is required to pay for an AI tool. Instructors will describe the tools and access provided. *(Details: TBD by the instructor.)*
 
-You **may** use generative AI tools (e.g., ChatGPT) as a **reference**, similar to documentation or a textbook. Examples include:
+### Phase 1: AI-free window (Jan 12 through the Feb 4 checkpoint)
 
-- Looking up programming concepts or syntax  
-- Getting explanations of how functions or methods work  
-- Understanding error messages and debugging ideas  
-- Learning best practices or common coding patterns  
+You **may** use generative AI tools (e.g., ChatGPT) as a **reference**, similar to documentation or a textbook: looking up concepts or syntax, getting explanations of how functions work, understanding error messages, and learning common patterns.
 
-AI may help you *understand* code, but **you must write all submitted code yourself**.
+You **may not** use AI tools to generate assignment code, including small snippets, helper functions, tests or scaffolding, or to solve exercises or write functions, components, or other substantial code blocks. **All code you submit must be your own.** Copying, pasting, or adapting AI-generated code is considered academic dishonesty.
 
-> **Rule of thumb:** If you could not reasonably reproduce the solution without referring back to the AI’s output, then the use is not permitted.
+> **Rule of thumb:** If you could not reasonably reproduce the solution without referring back to the AI's output, then the use is not permitted.
 
+You **must disable AI-powered code completion and generation features** in your editor (e.g., GitHub Copilot, Cursor, Tabnine, Codeium) while working on coursework during this window. It is your responsibility to make sure they are turned off. If you are unsure how, ask for help.
 
-### What Is *Not* Allowed
+On **Thursday, Feb 4**, everyone completes an individual system-design checkpoint without AI tools.
 
-You **may not** use generative AI tools to:
+### AI-use declaration (formal, private)
 
-- Generate any assignment-specific code, including small snippets, helper functions, or scaffolding  
-- Solve coding exercises or assignment problems  
-- Write functions, components, or other substantial code blocks  
-- Provide solutions that you then modify and submit  
+By **Tuesday, Feb 2**, every student submits a private written AI-use declaration choosing one of two tracks:
 
-**All code you submit must be your own.** Copying, pasting, or adapting AI-generated code is considered academic dishonesty.
+- **Track A: use agentic tools.** You will learn to use an AI coding agent (we will use Claude Code) and may use it in course work, following the disclosure and privacy rules above.
+- **Track B: opt out.** You will not use agentic or generative coding tools in course work. **No justification is required**, your choice is confidential, and the instructor will confirm it in writing.
 
+Neither track affects your grade. Both tracks:
 
-### Code Editor AI Tools
+- are assessed on the **same rubric**, which grades specification quality, safeguards, review and verification, and accountability, not the volume of generated code;
+- complete the same features against the same specs and tests;
+- write the same PR disclosure ("AI assistance: none" is a valid entry);
+- complete the same ethics and reflection work, including the final statement.
 
-You **must disable AI-powered code completion and generation features** in your code editor (e.g., GitHub Copilot, Copilot Chat, Cursor, Tabnine, Codeium) while working on coursework during the first half of the semester. It is your responsibility to ensure these features are turned off before beginning work. Accidental use still counts as a violation, even if you only accept a few suggestions. If you are unsure how to disable these tools, please ask for help.
-* For the second half of the semester, we will revisit this policy and begin (optionally) integrating some GenAI tools.
+Track B students implement features by hand, and in the sessions where Track A students run a live agent they review an instructor-provided agent transcript and diff instead. You may switch tracks with notice to the instructor (through **Feb 16**, or later by arrangement). Teams scope work by deliverable, not hours, so that one student's choice never changes another's grade.
 
+### After the checkpoint: scaffolded use
+
+From Week 5, Track A students learn to direct AI coding agents: writing context files and specifications, tests first, safeguards (tests, linting, type checks, restricted permissions), plan mode, and critical review of diffs. Use of agents is permitted for course work when it follows these rules:
+
+- Write the spec and acceptance tests yourself before asking an agent to implement anything.
+- Review every change before you commit it, and run the tests.
+- Disclose AI assistance and how you validated it in the PR description.
+- Your team's working agreement states how your team handles AI use.
+
+In Phase 2, each sprint retrospective includes an **AI-use retrospective**, and you will keep and revise a one-page **heuristics card**. Your final deliverable is a one-page statement of your philosophy and heuristics for AI in software engineering, plus a two-minute spoken version in the last class. These are graded on the quality of your reasoning, not on which position you take.
+
+### Ethics
+
+Ethical questions about AI tools are part of the course content: environmental cost, training data and licensing, labor and the profession, privacy, over-reliance and skill loss, reliability and accountability, and equity of access. We will treat these as open questions and discuss the strongest arguments on several sides, anchored in the [ACM Code of Ethics](https://www.acm.org/about-acm/acm-code-of-ethics-and-professional-conduct). You are not required to agree with any position, but you are expected to engage with the arguments.
 
 ## 9. University Policies & Resources
 

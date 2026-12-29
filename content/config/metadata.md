@@ -14,6 +14,12 @@ meetings:
   time: "9:55–11:35 a.m."
   location: "TBA"
 
+# Example terms shown in the Resources search box ("Try “X” or “Y”").
+# Use terms that appear in resource titles. Remove to show a plain "Search resources" placeholder.
+resource_search_hints:
+  - "FastAPI"
+  - "Git"
+
 canvas_url: "https://unca.instructure.com/courses/34871/assignments"
 
 office_hours:
@@ -36,5 +42,7 @@ Optional fields on that page:
 
 - `quick_link_title`: a shorter label for the card. Defaults to the page `title`.
 - `quick_link_order`: a number. Lower numbers come first; pages without one are sorted by label after the numbered ones.
+
+`resource_search_hints` sets the example terms in the Resources search box (first two are shown).
 
 To remove a field from the card, delete it here (for example, delete `office_hours` to hide the office hours box).

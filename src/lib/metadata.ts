@@ -33,19 +33,21 @@ export interface SiteMetadata {
   instructor?: Instructor;
   credits?: number;
   meetings?: Meetings;
+  resourceSearchHints: string[];
   links: QuickLink[];
 }
 
 const METADATA_FILE = path.join(process.cwd(), 'content', 'config', 'metadata.md');
 
 export function getSiteMetadata(): SiteMetadata {
-  if (!fs.existsSync(METADATA_FILE)) return { links: [] };
+  if (!fs.existsSync(METADATA_FILE)) return { links: [], resourceSearchHints: [] };
   const data = matter(fs.readFileSync(METADATA_FILE, 'utf8')).data as {
     canvas_url?: string;
     office_hours?: OfficeHours;
     instructor?: Instructor;
     credits?: number;
     meetings?: Meetings;
+    resource_search_hints?: unknown;
     links?: QuickLink[];
   };
   return {
@@ -54,6 +56,9 @@ export function getSiteMetadata(): SiteMetadata {
     instructor: data.instructor,
     credits: data.credits,
     meetings: data.meetings,
+    resourceSearchHints: Array.isArray(data.resource_search_hints)
+      ? data.resource_search_hints.filter((hint): hint is string => typeof hint === 'string' && hint.trim() !== '')
+      : [],
     links: (data.links ?? []).filter((link) => link?.title && link?.url),
   };
 }

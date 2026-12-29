@@ -20,7 +20,7 @@ export default function Footer() {
           className="absolute inset-x-0 top-0 h-full w-full object-cover object-top"
         />
       </div>
-      <div className="bg-navy px-4 py-4 text-center text-xs font-medium text-white/90">
+      <div className="bg-[#003DA5] px-4 py-4 text-center text-xs font-medium text-white/90">
         UNC Asheville · CSCI 373: Industry Team Project
       </div>
     </footer>

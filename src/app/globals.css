@@ -7,8 +7,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --primary: #597C6B;
-  --link: #4A6B5A;
+  --primary: #2552AA;
+  --link: #173F9F;
   --secondary: #22c55e;
   --accent: transparent;
   --border: #e5e7eb;
@@ -45,27 +45,27 @@
      only the right-hand menu has a set width. */
   --sidebar-width: 22rem;      /* right-hand menus (contents, quick links) */
 
-  /* Sage theme (course palette). Mountain SVGs in public/images/footer/ can't read
-     CSS variables; keep their fills in sync by hand: back #9FB7A8, middle #7C9A8A,
-     front #597C6B (--sage-deep). */
-  --sage-banner: #E8EFEA;   /* hero banner, module header */
-  --sage-cell: #E8EFEA;     /* cards, badges, blockquotes */
-  --sage-wash: #F2F6F3;     /* week rows, holiday badges */
-  --sage-deep: #597C6B;     /* solid badge, accent text */
+  /* Blue theme (course palette; variables keep their "sage" names). Mountain SVGs in public/images/footer/ can't read
+     CSS variables; keep their fills in sync by hand: back #4686D3, middle #196ACC,
+     front #003DA5 (also the footer bar in Footer.tsx). */
+  --sage-banner: #E2EAF5;   /* hero banner, module header */
+  --sage-cell: #E2EAF5;     /* cards, badges, blockquotes */
+  --sage-wash: #F3F6FB;     /* week rows, holiday badges */
+  --sage-deep: #2552AA;     /* solid badge, accent text */
   --sage-on-deep: #ffffff;  /* text on --sage-deep */
-  --sage-text: #2f4a3c;     /* text on sage surfaces */
-  --sage-deep-hover: #4A6B5A; /* button/link hover */
-  --sage-ring: #7C9A8A;       /* focus rings, secondary accent */
-  --sage-soft: #C9D8CE;       /* decorative strokes */
-  --sage-softer: #B3C7B9;     /* decorative strokes (deeper) */
-  --navy: #002855;          /* footer bar, hero heading */
+  --sage-text: #173F9F;     /* text on sage surfaces */
+  --sage-deep-hover: #173F9F; /* button/link hover */
+  --sage-ring: #5B82C4;       /* focus rings, secondary accent */
+  --sage-soft: #C5D4EA;       /* decorative strokes */
+  --sage-softer: #A9BFE0;     /* decorative strokes (deeper) */
+  --navy: #0D2653;          /* footer bar, hero heading */
 }
 
 /* Dark mode variables */
 .dark {
-  --primary: #9FB7A8;
-  --link: #9FB7A8;
-  --accent: #9FB7A8;
+  --primary: #8FB4EA;
+  --link: #8FB4EA;
+  --accent: #8FB4EA;
   --background: #0a0a0a;
   --foreground: #ededed;
   --border: #1f2937;
@@ -74,16 +74,16 @@
   --card-foreground: #f9fafb;
   --table-header: #222;
 
-  --sage-banner: #1c2b24;
-  --sage-cell: #24372d;
-  --sage-wash: #24372d;
-  --sage-deep: #9FB7A8;
-  --sage-on-deep: #10201a;
-  --sage-text: #c9dacf;
-  --sage-deep-hover: #B5C9BC;
-  --sage-ring: #9FB7A8;
-  --sage-soft: #4c6657;
-  --sage-softer: #5d7a69;
+  --sage-banner: #152238;
+  --sage-cell: #1C2D49;
+  --sage-wash: #1C2D49;
+  --sage-deep: #8FB4EA;
+  --sage-on-deep: #0D1620;
+  --sage-text: #CBDAF2;
+  --sage-deep-hover: #A9C6EF;
+  --sage-ring: #8FB4EA;
+  --sage-soft: #3D5578;
+  --sage-softer: #506C96;
 }
 
 @layer base {
@@ -95,7 +95,7 @@ h1 {
 
 /* Page title banner: full width of main column (incl. TOC), scrolls with page */
 .page-header-banner {
-  @apply w-full border-b border-sky-100 bg-[#D6F3FF66] px-4 py-10 dark:border-sky-900 dark:bg-sky-950 lg:px-8 lg:py-18;
+  @apply w-full border-b border-sky-100 bg-sage-banner px-4 py-10 dark:border-sky-900 dark:bg-sky-950 lg:px-8 lg:py-18;
 }
 
 .page-header-banner h1 {
@@ -698,7 +698,7 @@ a.dark\:hover\:text-blue-100:hover {
   --color-line: #d1dde6;
   --color-bulldog: var(--sage-deep);
   --color-evening: var(--sage-ring);
-  --color-evergreen: #2f594c;
+  --color-evergreen: #1F3F6E;
   --color-daybreak: var(--sage-soft);
   --color-morning: var(--sage-softer);
   --color-blue-tint: var(--sage-cell);

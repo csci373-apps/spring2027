@@ -68,11 +68,12 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
         <div className="flex items-center">
           <Link 
             href="/" 
-            className="text-black dark:text-white font-medium text-lg hover:opacity-80 transition-opacity !no-underline !border-0"
+            className="flex flex-col leading-tight text-gray-900 dark:text-white hover:opacity-80 transition-opacity !no-underline !border-0"
             style={isDark ? { color: '#f9fafb' } : undefined}
             suppressHydrationWarning
           >
-            {courseConfig.courseNumber}: {courseConfig.semester}
+            <span className="text-base font-bold">UNC Asheville</span>
+            <span className="text-sm font-medium text-gray-600 dark:text-gray-400">{courseConfig.courseNumber}: {courseConfig.semester}</span>
           </Link>
         </div>
 
@@ -80,13 +81,12 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
         <div className="hidden md:flex items-center space-x-6">
           {navItems.slice(1).map((item) => {
             const isActive = mounted && !item.external && normalizePath(pathname) === normalizePath(item.href);
-            const linkClassName = `text-sm transition-colors !no-underline !border-0 ${
+            const linkClassName = `relative py-[1.375rem] text-sm font-medium transition-colors !no-underline !border-0 ${
               isActive
-                ? "text-gray-500 dark:!text-gray-300 font-bold"
-                : "text-gray-500 dark:!text-gray-100 hover:!text-gray-400 dark:hover:!text-white"
+                ? "text-sage-text after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-sage-text"
+                : "text-gray-600 dark:text-gray-200 hover:text-sage-text"
             }`;
-            const linkStyle = isDark ? (isActive ? { color: '#d1d5db' } : { color: '#f3f4f6' }) : (isActive ? { color: '#6b7280' } : { color: '#6b7280' });
-            
+
             if (item.external) {
               return (
                 <a
@@ -95,7 +95,6 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClassName}
-                  style={linkStyle}
                   suppressHydrationWarning
                 >
                   {item.label}
@@ -108,7 +107,6 @@ export default function Navigation({ alertsData }: { alertsData?: AlertsData }) 
                 key={item.href}
                 href={item.href}
                 className={linkClassName}
-                style={linkStyle}
                 suppressHydrationWarning
               >
                 {item.label}
