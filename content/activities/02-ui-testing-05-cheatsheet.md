@@ -1,8 +1,8 @@
 ---
 title: "UI Testing: Cheatsheet (mocks + patterns)"
-start_date: "2027-02-16"
+start_date: "2027-02-09"
 type: "activity"
-draft: 0
+draft: 1
 ordering: 5
 heading_max_level: 3
 ---

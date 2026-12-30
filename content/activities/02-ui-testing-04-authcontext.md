@@ -1,8 +1,8 @@
 ---
 title: "UI Testing: AuthContext (provider + fetch + redirects)"
-start_date: "2027-02-16"
+start_date: "2027-02-09"
 type: "activity"
-draft: 0
+draft: 1
 ordering: 4
 heading_max_level: 3
 ---
@@ -15,7 +15,7 @@ This walkthrough covers a “realistic” test target that mixes:
 
 It’s normal if this test genre feels harder than a pure unit test.
 
-## 1. Inspect the code you’re about to test
+## Inspect the code you’re about to test
 
 Before writing tests, open the implementation:
 - `ui/src/contexts/AuthContext.tsx`
@@ -35,7 +35,7 @@ If you can point to the exact lines in the file that correspond to each behavior
 
 
 
-## 2. Goal
+## Goal
 
 Add tests for `ui/src/contexts/AuthContext.tsx` that cover:
 
@@ -46,7 +46,7 @@ Add tests for `ui/src/contexts/AuthContext.tsx` that cover:
 | 3 | Valid token present + `/auth/me` returns 401/403 | Clears `auth_token` + `token_type` and redirects to `/login` |
 | 4 | Network failure (fetch rejects with “Failed to fetch”) | Does **not** clear the token, but sets `loading=false` |
 
-## 3. Setup
+## Setup
 
 From `ui/`:
 
@@ -54,12 +54,12 @@ From `ui/`:
 npm test
 ```
 
-## 4. Create the test file
+## Create the test file
 
 Create:
 - `ui/src/contexts/__tests__/AuthContext.test.tsx`
 
-## 5. Starter: imports + wrapper
+## Starter: imports + wrapper
 
 ```tsx
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -90,9 +90,9 @@ describe('AuthContext', () => {
 });
 ```
 
-## 6. Tests
+## Tests
 
-### 6.1. Test #1: no token
+## Test #1: no token
 
 ```tsx
 it('no token => logged out and not loading', async () => {
@@ -115,7 +115,7 @@ it('no token => logged out and not loading', async () => {
 });
 ```
 
-### 6.2. Test #2: valid token + `/auth/me` success
+## Test #2: valid token + `/auth/me` success
 
 ```tsx
 it('valid token => fetches /auth/me and sets userInfo', async () => {
@@ -153,7 +153,7 @@ it('valid token => fetches /auth/me and sets userInfo', async () => {
 });
 ```
 
-### 6.3. Test #3: 401/403 clears tokens and redirects
+## Test #3: 401/403 clears tokens and redirects
 
 **Gotcha:** in jsdom, assigning `window.location.href = '/login'` can trigger “navigation not implemented” errors.
 
@@ -206,7 +206,7 @@ it('401 from /auth/me => clears token and redirects to /login', async () => {
 });
 ```
 
-### 6.4. Test #4: network failure doesn’t clear the token
+## Test #4: network failure doesn’t clear the token
 
 ```tsx
 it('network failure => does not clear token, stops loading', async () => {
@@ -225,7 +225,7 @@ it('network failure => does not clear token, stops loading', async () => {
 });
 ```
 
-## 7. Run your tests
+## Run your tests
 
 From `ui/`:
 

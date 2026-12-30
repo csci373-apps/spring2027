@@ -190,14 +190,14 @@ In this course, we use:
 
 ## Key Concepts to Remember
 
-### 1. No HTML/CSS
+## No HTML/CSS
 
 React Native doesn't use HTML or CSS. Instead:
 - Use React Native components (`View`, `Text`, etc.)
 - Style with JavaScript objects (StyleSheet API)
 - Or use component library props (like Paper's `mode="contained"`)
 
-### 2. Platform-Specific Code
+## Platform-Specific Code
 
 Sometimes you need different code for iOS vs. Android:
 
@@ -207,7 +207,7 @@ import { Platform } from 'react-native';
 const padding = Platform.OS === 'ios' ? 20 : 10;
 ```
 
-### 3. Navigation is Different
+## Navigation is Different
 
 Web apps use URLs and browser navigation. Mobile apps use:
 - **Stack navigation** - Push/pop screens (like browser history)
@@ -216,7 +216,7 @@ Web apps use URLs and browser navigation. Mobile apps use:
 
 Expo Router handles this with file-based routing.
 
-### 4. Async by Default
+## Async by Default
 
 Many mobile APIs are async:
 - Reading from storage

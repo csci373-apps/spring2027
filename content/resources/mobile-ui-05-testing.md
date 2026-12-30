@@ -7,7 +7,7 @@ order: 5
 
 For this course, we follow a **minimal but practical** approach for our front-end tests:
 
-### 1. Test Pure Functions First
+## Test Pure Functions First
 
 Pure functions are the easiest to test - they take inputs and return outputs without side effects. No mocking, no complex setup, just fast, reliable tests.
 
@@ -22,11 +22,11 @@ Pure functions are the easiest to test - they take inputs and return outputs wit
 - Data transformation functions
 - Validation functions
 
-### 2. Start Small, Grow as Needed
+## Start Small, Grow as Needed
 
 Begin with a few simple tests. As your codebase grows, add more tests for critical paths. Don't try to test everything at once.
 
-### 3. What We Don't Test (For Now)
+## What We Don't Test (For Now)
 
 - React Native components (more complex, requires React Native Testing Library)
 - Context providers
@@ -366,7 +366,7 @@ When tests fail, Jest shows:
 
 ## Best Practices
 
-### 1. Write Clear Test Names
+## Write Clear Test Names
 
 **Bad:**
 ```typescript
@@ -380,11 +380,11 @@ it('should return null when value is null', () => { ... });
 it('should convert string "true" to boolean true', () => { ... });
 ```
 
-### 2. Test One Thing Per Test
+## Test One Thing Per Test
 
 Each test should verify a single behavior. If a test fails, you should immediately know what's broken.
 
-### 3. Use Descriptive `describe` Blocks
+## Use Descriptive `describe` Blocks
 
 Organize tests logically:
 
@@ -400,11 +400,11 @@ describe('typeGuards', () => {
 });
 ```
 
-### 4. Keep Tests Simple
+## Keep Tests Simple
 
 Tests should be easy to read and understand. If a test is complex, the code being tested might be too complex.
 
-### 5. Test Edge Cases
+## Test Edge Cases
 
 Don't just test the "happy path" - test edge cases too:
 - `null` and `undefined` inputs

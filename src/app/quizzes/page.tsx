@@ -14,13 +14,15 @@ function getWeekNumber(dateString: string): number {
 
 export default async function QuizzesPage() {
   const quizzes: QuizListItem[] = getAllQuizMetadata()
-    .filter((quiz) => quiz.draft !== 1)
     .map((quiz) => {
       const quizData = getQuizData(quiz.slug);
+      // Drafts are listed but can't be taken, so their questions aren't sent to the page.
+      const isDraft = quiz.draft === 1;
       return {
         ...quiz,
-        quizData,
-        cheatsheetContent: getQuizCheatsheet(quizData, quiz.slug),
+        quizData: isDraft ? null : quizData,
+        questionCount: quizData?.questions.length,
+        cheatsheetContent: isDraft ? null : getQuizCheatsheet(quizData, quiz.slug),
         weekNumber: quiz.start_date ? getWeekNumber(quiz.start_date) : undefined,
       };
     });

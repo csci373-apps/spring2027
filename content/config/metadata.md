@@ -12,7 +12,7 @@ credits: 3
 meetings:
   days: "Tu/Th"
   time: "9:55–11:35 a.m."
-  location: "TBA"
+  location: "KAR 244"
 
 # Example terms shown in the Resources search box ("Try “X” or “Y”").
 # Use terms that appear in resource titles. Remove to show a plain "Search resources" placeholder.

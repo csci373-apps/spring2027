@@ -1,6 +1,7 @@
 {
+  "draft": 1,
   "quizName": "JWT Authentication",
-  "start_date": "2027-01-28",
+  "start_date": "2027-01-19",
   "questions": [
     {
       "id": "q1",

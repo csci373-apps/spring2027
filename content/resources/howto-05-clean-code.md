@@ -3,13 +3,13 @@ title: "Clean Code Best Practices"
 group: "How To Guides"
 group_order: 2
 order: 5
-quicklink: 1
+quick_link: 1
 heading_max_level: 3
 ---
 
 Quick reference for writing and refactoring clean, maintainable code. Based on principles from *Clean Code* by Robert C. Martin.
 
-## 1. Meaningful Names
+## Meaningful Names
 
 ### Use descriptive names
 - **Good:** `get_user_by_email()`, `validate_group_name()`, `calculate_member_count()`
@@ -31,7 +31,7 @@ Quick reference for writing and refactoring clean, maintainable code. Based on p
 - Pick one word per concept (don't mix `fetch`, `get`, `retrieve`)
 - Use domain terminology from your problem space
 
-## 2. Functions
+## Functions
 
 ### Keep functions small
 - Functions should do **one thing** (single responsibility)
@@ -74,7 +74,7 @@ def process_user_registration(user_data):
 - Prefer fewer arguments (0-2 is ideal)
 - Avoid boolean flags that change function behavior (extract separate functions instead)
 
-## 3. Classes
+## Classes
 
 ### Single Responsibility Principle
 - A class should have **one responsibility**
@@ -166,7 +166,7 @@ class ShoppingCart:
 - **Low coupling**: Class doesn't depend on too many other classes
 - **Encapsulation**: Hide internal details, expose only what's needed
 
-## 4. "Code Smells" to Watch For
+## "Code Smells" to Watch For
 
 ### Long functions
 - **Symptom:** Function > 20 lines, hard to understand
@@ -278,7 +278,7 @@ def update_user_email(user, new_email):
     )
 ```
 
-## 5. Refactoring Safely
+## Refactoring Safely
 
 ### Use tests as guardrails
 1. **Write/update tests first** - Ensure you have coverage
@@ -302,7 +302,7 @@ docker exec -it app_backend poetry run pytest -v
 # If tests fail, fix the issue before proceeding
 ```
 
-## 6. Design Principles
+## Design Principles
 
 ### Cohesion
 - Functions should have **high cohesion**: all parts work toward a single goal
@@ -316,7 +316,7 @@ docker exec -it app_backend poetry run pytest -v
 - Prefer readable, obvious code over clever one-liners
 - Code is read more often than it's written
 
-## 7. Quick Checklist
+## Quick Checklist
 
 Before submitting code, ask:
 - [ ] Are function names descriptive? Can I tell what they do?
@@ -334,4 +334,4 @@ Before submitting code, ask:
 ## Further Reading
 
 - *Clean Code* by Robert C. Martin: Chapters 2 (Names), 3 (Functions), 10 (Classes), 17 (Smells)
-- See [HW3](/spring2026/assignments/hw03) for hands-on refactoring practice
+- See [HW2](/assignments/hw02) for hands-on refactoring practice

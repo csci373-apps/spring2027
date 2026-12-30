@@ -36,8 +36,8 @@ export default function ReadingsList({
   }
 
   return (
-    <div className="mb-5">
-      <strong className="text-sm font-bold text-ink">{title}</strong>
+    <div className="reading-list mb-5">
+      <strong className="reading-heading text-sm font-bold text-ink">{title}</strong>
       <ol className="!mt-2 !list-none !pl-0">
         {readings.map((reading, index) => {
           const itemKey = `${meetingKey}-${isOptional ? 'optional-reading' : 'reading'}-${index}`;
@@ -68,7 +68,7 @@ export default function ReadingsList({
           })() : null;
 
           const body = (
-            <span className="block text-sm font-normal text-ink">
+            <span className="reading-citation block text-sm font-normal text-ink">
               <span>{citationContent}</span>
               {openButton}
             </span>

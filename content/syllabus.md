@@ -21,38 +21,30 @@ The course emphasizes professional practice over isolated technical mastery. Stu
 
 Students are expected to approach this work with professional accountability, including meeting deadlines, communicating clearly, and taking responsibility for the quality and reliability of their contributions.
 
+Homework is due at 11:59pm the night before class.
+
 Because this is a studio course, **learning depends heavily on in-person participation, critique, and collaboration.** Many of the skills required to deliver value to a client — communicating clearly, negotiating scope, reviewing work, and responding to feedback — can only be practiced in a shared, synchronous setting. Regular attendance and engagement are therefore essential to meeting the learning objectives.
 
 
 ## 2. General Overview of the Course Structure
 
-The course is organized into two main phases:
+The course has four parts:
 
-### Phase 1: Systems, Agentic Engineering and Design
+| Part | Weeks | What you'll do | Ends with |
+| :-- | :-- | :-- | :-- |
+| 1. System design | 1–3 | Learn how the starter system fits together, and contribute to it safely with tests and code review | Design checkpoint |
+| 2. Agentic coding | 4–6 | Build web and mobile features, with AI coding agents or by hand, and judge when agents help | Meeting the client |
+| 3. User-centered design | 7–9 | Study stakeholders and journeys, usability and accessibility, prototypes and design systems | Design review with the client |
+| 4. Implementation sprints | 10–15 | Build and deploy the client's app | Final demos |
 
-In the first half of the semester (Weeks 1 - 9), students will work in small teams using a **shared starter system** (accounts, an API, and web and mobile UIs) provided by the instructors. The client is introduced in Week 4. The goals of this phase are to:
+In Parts 1–3, you work in small teams on a **shared starter system** (accounts, an API, and web and mobile UIs), and all teams tackle similar problems so that you can focus on process and reasoning. In Part 4, you form new teams and each builds a distinct slice of one **shared codebase**.
 
-- Develop architectural literacy in an existing backend/frontend system and understand how all the pieces work together
-- Practice contributing safely using tests and code review
-- Learn to specify, direct, constrain and review AI coding agents, and to decide whether, when and how to use them
-- Build design judgment: stakeholders and journeys, usability and accessibility, prototyping, visual design and design systems
-
-During Phase 1, all teams will work on similar features and problems. This deliberate constraint allows students to focus on **process, coordination, and reasoning**, rather than feature differentiation.
-
-### Phase 2: Building New Features
-
-In the second half of the semester (Weeks 10 - 15), the class will transition to a **shared codebase** that becomes the "source of truth." During Phase 2, students will form into new teams and work on **distinct vertical feature slices** driven by client needs and sprint planning.
-
-This phase emphasizes:
-- Collaboration at scale,
-- Integration and coordination,
-- Managing tradeoffs between scope, quality, and time,
-- Delivering a coherent product to a real stakeholder.
+See the [course schedule](./) for the topics covered each day.
 
 
 ## 3. Client & Project Context
 
-In this course, students will collaborate with a real-world client to design and build a software product that meets their needs. The client and project are introduced in Week 4. Until then, you will work on the shared starter system.
+In this course, students will collaborate with a real-world client to design and build a software product that meets their needs. The client and project are introduced in Week 6. Until then, you will work on the shared starter system.
 
 Whatever the project, teams will build a cross-platform application (web and mobile) using PostgreSQL, FastAPI, React, and React Native, and will work with a shared codebase. Early in the semester, teams work with the client to:
 
@@ -95,7 +87,7 @@ The overarching goal of this course is to help students learn how to coordinate 
 6. **Direct and evaluate AI coding tools responsibly**
    - Write specifications, tests and context that make AI-assisted work reviewable
    - Design safeguards, review generated changes critically, and be accountable for everything you submit
-   - Make and defend informed decisions about whether, when and how to use AI tools, and explain your own philosophy and heuristics to a professional audience
+   - Explain when and why you use AI tools
 
 7. **Navigate the software development lifecycle in practice**
    - Balance design, implementation, testing, and delivery
@@ -104,172 +96,80 @@ The overarching goal of this course is to help students learn how to coordinate 
 
 ## 5. Assessment
 
-Assessment in this course emphasizes **process, reasoning, and collaboration**, not just feature output.
+| Component | Weight |
+| :-- | :-- |
+| Participation | 30% |
+| Homework | 35% |
+| Final Project | 35% |
 
-Grades are based on the following components:
+### Participation
 
-1. **First Half (Weeks 1 - 9) — 33%** 
+Do the readings and quizzes before class. In class, contribute to discussions, critiques and peer review, and complete the hands-on work, including the design checkpoint on Thursday, Feb 4. You'll get written or spoken feedback; there are no separate scores for in-class work.
 
-    Everyone is working on everything!
-    * Weighted categories (testing, technical implementation, design, participation, etc.)
-    * The individual system-design checkpoint and AI-use declaration
-    * Performance reviews (~every two weeks)
+**Be present.** Showing up means giving your attention to the people in the room. During class:
 
-1. **Second Half (Weeks 10 - 15) — 67%**
+- Put your phone away, face down or in your bag
+- Use your laptop for the work we're doing, and close social media, messaging, games and other coursework
+- Close your laptop or lower the lid when a classmate, guest or client is speaking
+- If something urgent comes up, step outside to deal with it
 
-    Teams are specializing:
+This is what you'd be expected to do in a team meeting at work. Multitasking affects your participation grade. Students with approved accommodations that involve the use of a device are exempt from these expectations to the extent their Letter of Accommodation (LOA) specifies. Please contact me early in the semester to discuss your approved accommodations; see the Office of Accessibility & Academic Accommodations section under University Policies.
 
-    * Meeting deliverables (team)
-    * Meeting goals (individual)
-    * Performance reviews (~every four weeks)
+### Homework
 
-This course reflects the reality of professional software development: software is built collaboratively, but learning and evaluation occur at the individual level. Assessment in this course intentionally balances both. Given this, students will be evaluated as **individual contributors working within team-based projects**. You will collaborate closely with others, but your grade is not determined solely by your team’s output. Instead, assessment is based on observable individual contributions made in a team context, as well as selected team-level outcomes.
+Each assignment gets one of these marks against its checklist, with written comments. Optional items never lower a mark.
 
-### 5.1. What Is Assessed Individually? 
+| Mark | Score | Criteria |
+| :-- | :-- | :-- |
+| Check plus | 100% | Complete; demonstrates appropriate application of course concepts |
+| Check | 80% | Mostly complete; demonstrates understanding |
+| Check minus | 60% | Attempted but substantially incomplete |
+| Not attempted | 0% | Not submitted |
 
-The following components are assessed at the **individual level**:
+{% homework-list %}
 
-- **Pull Requests (PRs)**: Your authored PRs will be evaluated for clarity of intent, scope, correctness, use of tests, and adherence to project conventions.
+HW6 and HW7 feed into the final project.
 
-- **Code Reviews**: Review comments you write on peers' PRs will be assessed for substance and engagement (e.g., questions about behavior, design tradeoffs, or testing), not for "correctness."
+### Final Project
 
-- **Testing Contributions**: Tests you write will be assessed for how well they specify intended behavior and reduce risk, rather than for coverage metrics.
+Teams build and deploy a web and mobile app for a client, over two sprints ending in a final demo. It's graded primarily on the **quality** of your work, as it would be at a job, with written feedback:
 
-- **Design and SDLC Reflections**: Short written reflections and design artifacts (critiques, journeys, prototypes, design systems) will be assessed based on how clearly they connect decisions to constraints, user needs, and tradeoffs.
+- **Quality of what you build:** it works for the user on web and phone, handles errors and edge cases, is accessible, is tested and is readable enough for a teammate to change.
+- **Quality of how you work with others:** clear pull requests, useful reviews and honest, early communication.
 
-- **AI Use and Judgment**: Your PR disclosures of AI assistance, your sprint AI-use retrospectives, your heuristics card, and your final statement of your philosophy on AI in software engineering will be assessed on the quality of your reasoning, specifications, safeguards and verification, **not on whether you used AI tools or how much code they produced**. Students on either track are assessed on the same rubric (see Section 8).
+It also matters that you deliver what you committed to, on time. A smaller feature done well counts for more than a large one that's fragile. There are no separate sub-scores. The weekly milestones on the [course schedule](./) show whether you're on track. You'll also write a short reflection on AI use at the end.
 
-- **Individual Checkpoint**: A whiteboard system design completed without AI tools in Week 4.
+### Late Work
 
-These artifacts allow the instructor to evaluate your understanding, effort, and professional practice independently of team dynamics.
+Homework loses 20% if it's late, and isn't accepted more than one week after the deadline. Sprint work is never accepted late.
 
-### 5.2. What Is Assessed at the Team Level?
 
-Some aspects of the course are necessarily **team-based**, including:
+## 6. Attendance
 
-- Integrated system behavior
-- Sprint demos and milestones
-- Shared design coherence
-- Client-facing deliverables
+Regular attendance is a required part of the course. You may miss up to 2 class meetings without a grade penalty. You don't need to give documentation or an explanation for these absences; they're there for illness, emergencies, appointments and whatever else comes up.
 
-These components reflect how well the team coordinated work and delivered a coherent product. Team-based credit assumes **active participation**. To be eligible for full team credit, students must:
+Beginning with the third absence, each additional missed class meeting will lower your final course grade by one half-letter grade. Religious observances and approved accommodations are handled as described under University Policies.
 
-- Attend and engage in studio sessions regularly,
-- Contribute to pull requests and reviews, and
-- Participate in required studio activities.
+## 7. Generative AI Policy
 
-Students who are frequently absent or disengaged may have their grades **decoupled from team outcomes** and may be reassigned to individual alternative work.
+**Using AI in this course.** You'll learn to work with AI coding agents, and to judge when they help. Whether to use one is your call, task by task.
 
-> Strong team outcomes do not automatically guarantee high individual grades, and strong individual effort does not override a lack of participation in required studio work. Grades reflect **how you contribute**, not just what the team produces.
+**Until the checkpoint on Thursday, Feb 4,** write your own code so you learn how the system works. AI is fine for explaining concepts and errors.
 
+**After that,** whatever you use:
 
-## 6. Topics
-- Please see the [course schedule](./)
+- Understand what you submit, and be able to explain it
+- Review and test it before you commit
+- Say in your pull request what AI helped with ("none" is fine)
+- Keep client data, passwords and personal information out of AI tools the course hasn't approved
 
+You are not required to use AI to develop software in this course. Everyone is expected to understand agentic development workflows, but you may choose how you implement your own work. All students will be held to the same learning objectives and grading criteria. You don't need to explain your choice, and you can change your mind any time.
 
-## 7. Attendance & Participation Policy
+No one is required to pay for a tool. We'll talk about the ethics of these tools in class, and you don't need to agree with anyone.
 
-This course is structured as a studio-based software development course. Much of the learning occurs through in-class critique, collaboration, code review, and design discussion, which cannot be replicated asynchronously. As a result, regular attendance and active participation are required.
+Along the way, we'll spend a few minutes on AI in each sprint retrospective, and you'll write a short reflection (about a page) at the end of the semester.
 
-### 7.1. Attendance Expectations
-
-Students are expected to attend and participate in all studio sessions (Tuesday/Thursday).
-
-- Occasional absences are understood; however, more than three (3) unexcused absences places a student at risk of not meeting the course learning objectives.
-- Excused absences must follow university policy and be communicated in advance when possible.
-
-### 7.2. Participation as a Course Requirement
-
-This course is intentionally designed so that meaningful progress requires regular participation. Students who are not present and engaged will be unable to meet the learning objectives, regardless of technical ability. Participation in this course is not passive presence. It includes:
-
-- Engaging in studio activities and discussions
-- Contributing to in-class code reviews and critiques
-- Collaborating with teammates during scheduled studio time
-
-Because participation is integral to the course design, certain forms of credit (e.g., studio participation, team-based assessment, and some PR/review credit) require in-class engagement and cannot be fully made up outside of class.
-
-### 7.3. Impact of Repeated Absences
-
-The following escalation process will be used consistently:
-
-**After two (2) unexcused absences**, the instructors will contact the student to check in and remind them that continued absences will affect their ability to pass the course.
-
-**After three (3) unexcused absences**, the student will receive a formal warning that they are at risk of failing the course due to insufficient participation in required studio work.
-
-**After four (4) or more unexcused absences**, one or more of the following actions may occur:
-
-- Reduction or cap on participation credit
-- Removal from team-based work and reassignment to an individual, reduced-scope alternative
-- Recommendation to withdraw from the course
-
-These actions reflect the reality that students who are not present cannot meaningfully participate in collaborative software development.
-
-### 7.4. Team-Based Accountability
-
-This course involves sustained teamwork. If a student's lack of attendance or engagement significantly impacts their team:
-
-- The instructors may intervene
-- Team responsibilities may be reassigned
-- The student's grade may be decoupled from team outcomes
-
-This is intended to protect students who are consistently present and contributing, and reflects the professional reality that software development is collaborative and time-bound, and that consistent participation is necessary to meet the course objectives. Students who anticipate attendance challenges should speak with the instructors as early as possible.
-
-## 8. Generative AI Policy
-
-This course has two goals that pull in different directions: you should understand how a system works well enough to reason about it without help, and you should graduate able to work effectively with AI coding tools, because you will be asked how you think about them. By the end of the semester you should be able to explain your own philosophy and heuristics for using, or not using, AI in software engineering, and defend them.
-
-### Principles
-
-- **Independent competency.** You must be able to design, explain and debug the system yourself. Tools augment this skill and do not replace it.
-- **Accountability.** You are responsible for everything you submit, whoever or whatever produced it. You must be able to explain and defend every line.
-- **Transparency.** Pull requests disclose any AI assistance and how you validated the result.
-- **Privacy and security.** Do not put confidential client data, credentials, or sensitive personal information into AI services the course has not approved. Verify dependencies and generated code before running them.
-- **Equity.** No student is required to pay for an AI tool. Instructors will describe the tools and access provided. *(Details: TBD by the instructor.)*
-
-### Phase 1: AI-free window (Jan 12 through the Feb 4 checkpoint)
-
-You **may** use generative AI tools (e.g., ChatGPT) as a **reference**, similar to documentation or a textbook: looking up concepts or syntax, getting explanations of how functions work, understanding error messages, and learning common patterns.
-
-You **may not** use AI tools to generate assignment code, including small snippets, helper functions, tests or scaffolding, or to solve exercises or write functions, components, or other substantial code blocks. **All code you submit must be your own.** Copying, pasting, or adapting AI-generated code is considered academic dishonesty.
-
-> **Rule of thumb:** If you could not reasonably reproduce the solution without referring back to the AI's output, then the use is not permitted.
-
-You **must disable AI-powered code completion and generation features** in your editor (e.g., GitHub Copilot, Cursor, Tabnine, Codeium) while working on coursework during this window. It is your responsibility to make sure they are turned off. If you are unsure how, ask for help.
-
-On **Thursday, Feb 4**, everyone completes an individual system-design checkpoint without AI tools.
-
-### AI-use declaration (formal, private)
-
-By **Tuesday, Feb 2**, every student submits a private written AI-use declaration choosing one of two tracks:
-
-- **Track A: use agentic tools.** You will learn to use an AI coding agent (we will use Claude Code) and may use it in course work, following the disclosure and privacy rules above.
-- **Track B: opt out.** You will not use agentic or generative coding tools in course work. **No justification is required**, your choice is confidential, and the instructor will confirm it in writing.
-
-Neither track affects your grade. Both tracks:
-
-- are assessed on the **same rubric**, which grades specification quality, safeguards, review and verification, and accountability, not the volume of generated code;
-- complete the same features against the same specs and tests;
-- write the same PR disclosure ("AI assistance: none" is a valid entry);
-- complete the same ethics and reflection work, including the final statement.
-
-Track B students implement features by hand, and in the sessions where Track A students run a live agent they review an instructor-provided agent transcript and diff instead. You may switch tracks with notice to the instructor (through **Feb 16**, or later by arrangement). Teams scope work by deliverable, not hours, so that one student's choice never changes another's grade.
-
-### After the checkpoint: scaffolded use
-
-From Week 5, Track A students learn to direct AI coding agents: writing context files and specifications, tests first, safeguards (tests, linting, type checks, restricted permissions), plan mode, and critical review of diffs. Use of agents is permitted for course work when it follows these rules:
-
-- Write the spec and acceptance tests yourself before asking an agent to implement anything.
-- Review every change before you commit it, and run the tests.
-- Disclose AI assistance and how you validated it in the PR description.
-- Your team's working agreement states how your team handles AI use.
-
-In Phase 2, each sprint retrospective includes an **AI-use retrospective**, and you will keep and revise a one-page **heuristics card**. Your final deliverable is a one-page statement of your philosophy and heuristics for AI in software engineering, plus a two-minute spoken version in the last class. These are graded on the quality of your reasoning, not on which position you take.
-
-### Ethics
-
-Ethical questions about AI tools are part of the course content: environmental cost, training data and licensing, labor and the profession, privacy, over-reliance and skill loss, reliability and accountability, and equity of access. We will treat these as open questions and discuss the strongest arguments on several sides, anchored in the [ACM Code of Ethics](https://www.acm.org/about-acm/acm-code-of-ethics-and-professional-conduct). You are not required to agree with any position, but you are expected to engage with the arguments.
-
-## 9. University Policies & Resources
+## 8. University Policies & Resources
 
 ### Office of Accessibility & Academic Accommodations
 UNC Asheville is committed to providing accessible learning environments and equal opportunity to individuals with disabilities in accordance with the <a href="https://www.ada.gov/" target="_blank">Americans with Disabilities Act (ADA)</a> and <a href="https://www.ed.gov/laws-and-policy/individuals-disabilities/section-504" target="_blank">Section 504 of the Rehabilitation Act</a>.

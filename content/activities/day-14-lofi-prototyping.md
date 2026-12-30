@@ -1,19 +1,30 @@
 ---
-title: "Human-Centered Design + Low-Fi Prototyping"
-start_date: "2027-03-02"
+title: "Agenda: Usability and Low-Fi Prototyping"
+start_date: "2027-02-25"
 type: "activity"
-draft: 0
+draft: 1
+heading_max_level: 3
+ordering: 0
+agenda: 1
 ---
 
-## Learning Objectives
+## Goals
 
-By the end of this session, students will:
 - Understand human-centered design principles
-- Be able to critique existing UI from a user perspective
-- Be able to create low-fidelity prototypes (paper or digital)
-- Identify mismatches between current UI/system behavior and user goals
-- Reflect on what user needs aren't being met
+- Run a heuristic evaluation
+- Check contrast, keyboard use, screen readers and touch targets
+- Critique an existing UI from a user's perspective
+- Create low-fidelity prototypes (paper or digital)
+- Identify mismatches between current behavior and user goals
+- Reflect on which user needs aren't being met
 
+## Agenda (100 minutes)
+
+1. Human-centered design and core principles (10 min)
+1. Usability heuristics and accessibility (15 min)
+1. UI critique and heuristic evaluation (30 min)
+1. Low-fi prototype (35 min)
+1. Share and choose revisions (10 min)
 
 ## What is Human-Centered Design? (5 minutes)
 
@@ -58,7 +69,7 @@ By the end of this session, students will:
 
 **Key Point:** "HCD is about empathy - understanding users' perspectives."
 
-## 10 Usability Heuristics (5 minutes)
+## Usability Heuristics (5 minutes)
 
 **Instructor introduces Nielsen's 10 Usability Heuristics:**
 
@@ -82,6 +93,15 @@ By the end of this session, students will:
 
 **Transition:** "Now let's critique our existing UI..."
 
+
+## Accessibility
+
+Check any screen for:
+
+- **Contrast:** can you read the text? Try the [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/)
+- **Keyboard use:** can you do the task without a mouse?
+- **Screen readers:** do buttons, images and fields have meaningful labels?
+- **Touch targets:** are controls large enough to tap?
 
 ##  UI Critique Activity (30 minutes)
 
@@ -158,7 +178,7 @@ By the end of this session, students will:
 **Transition:** "Now let's create prototypes to address these issues..."
 
 
-### Part 4: Low-Fi Prototyping Studio (15 minutes)
+## Low-Fi Prototyping Studio (15 minutes)
 
 #### What is Low-Fi Prototyping? (3 minutes)
 
@@ -220,10 +240,7 @@ By the end of this session, students will:
 
 **Key Point:** "Prototypes help us test ideas before building. We'll refine these next class."
 
-**Transition:** "On Thursday, we'll create high-fi prototypes and implement improvements..."
-
-
-### Part 5: Q&A & Wrap-up (10 minutes)
+## Q&A & Wrap-up (10 minutes)
 
 #### Questions (7 minutes)
 - Open floor for questions
@@ -231,22 +248,6 @@ By the end of this session, students will:
   - "HCD vs just making it pretty?" → Focus on user needs, not aesthetics
   - "How do I know what users need?" → Observe, ask, test
   - "What if I can't test with real users?" → Use heuristics, critique, think from user perspective
-
-#### Preview Homework (2 minutes)
-- **HW6:** Low-Fi + Hi-Fi Prototypes + UX Implementation
-- **Due:** Next Tuesday (Mar 3)
-- **Process:**
-  1. Create low-fi prototype (from today or new one)
-  2. Create high-fi prototype (Thursday)
-  3. Implement one UX improvement
-  4. Reflect on how prototyping changed your thinking
-
-#### Wrap-up (1 minute)
-- Remind students to:
-  - Read "Don't Make Me Think" Ch. 1-2 (due Thursday)
-  - Read "10 Usability Heuristics" (due Thursday)
-  - Come ready to create high-fi prototypes on Thursday
-
 
 ## Materials Needed
 
@@ -297,7 +298,20 @@ By the end of this session, students will:
 
 ## Next Steps
 
-- **Before Thursday:** Read "Don't Make Me Think" Ch. 1-2, "10 Usability Heuristics"
-- **Thursday:** High-fidelity prototyping + implementation
-- **Homework:** HW6 due next Tuesday
+### Before Tuesday
 
+Read the visual design resource.
+
+### Tuesday
+
+Visual design: type, color, spacing and hierarchy
+
+### Homework
+
+HW5 due Monday (Mar 1) at 11:59PM. HW6 is assigned Thursday (Mar 4).
+
+## Readings and references
+
+- [NN/g: How to conduct a heuristic evaluation](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/)
+- [W3C: How to meet WCAG (quick reference)](https://www.w3.org/WAI/WCAG22/quickref/)
+- [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/)

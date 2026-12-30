@@ -1,163 +1,127 @@
 {
+  "draft": 1,
   "quizName": "Syllabus Quiz",
   "start_date": "2027-01-12",
   "questions": [
     {
       "id": "q1",
-      "question": "What is the central philosophy of this course?",
+      "question": "What kind of course is this?",
       "options": [
-        "Traditional lecture-driven learning with isolated technical mastery",
-        "Studio-based software development experience building real software for a real client",
-        "Individual project work with no collaboration",
-        "Focus on theoretical concepts without practical application"
+        "A lecture course on theory",
+        "A studio course building real software for a real client",
+        "An independent study",
+        "An exam-based programming course"
       ],
       "correct": 1,
-      "explanation": "This course is designed as a studio-based software development experience where students work as a development team building real software for a real client, operating under real technical, organizational, and time constraints."
+      "explanation": "This is a studio-based software development experience: you work in a team, building real software for a real client."
     },
     {
       "id": "q2",
-      "question": "What are the two main phases of the course?",
+      "question": "What counts toward participation?",
       "options": [
-        "Planning and Implementation",
-        "Design and Testing",
-        "Software Design Foundations (Weeks 1-8) and Building New Features (Weeks 9-15)",
-        "Individual Work and Team Work"
+        "Only showing up",
+        "Only the number of pull requests",
+        "Readings and quizzes before class, contributing to discussion and review, and in-class work",
+        "A separate score for every activity"
       ],
       "correct": 2,
-      "explanation": "The course is organized into Phase 1: Software Design Foundations (Weeks 1-8) where teams work on similar features using a shared starter system, and Phase 2: Building New Features (Weeks 9-15) where teams work on distinct vertical feature slices in a shared codebase."
+      "explanation": "Do the readings and quizzes before class, contribute to discussions, critiques and peer review, and complete the hands-on work. In-class work has no separate scores."
     },
     {
       "id": "q3",
-      "question": "What is the primary goal of Phase 1 (Software Design Foundations)?",
+      "question": "What happens if you turn in homework three days late?",
       "options": [
-        "To build as many features as possible",
-        "To focus on process, coordination, and reasoning rather than feature differentiation",
-        "To work independently without collaboration",
-        "To learn only backend development"
+        "It is not accepted",
+        "There is no penalty",
+        "It loses 20%",
+        "It loses 20% for each day"
       ],
-      "correct": 1,
-      "explanation": "During Phase 1, all teams work on similar features and problems. This deliberate constraint allows students to focus on process, coordination, and reasoning, rather than feature differentiation."
+      "correct": 2,
+      "explanation": "Homework loses 20% if it's late, and isn't accepted more than one week after the deadline."
     },
     {
       "id": "q4",
-      "question": "What is the client context for this course?",
+      "question": "What is the final project graded on primarily?",
       "options": [
-        "A social media platform",
-        "An e-commerce website",
-        "A cross-platform application built for a real-world client and its stakeholders",
-        "A gaming application"
+        "The number of features",
+        "Lines of code written",
+        "The quality of what you build and of how you work with others",
+        "Whether you used AI"
       ],
       "correct": 2,
-      "explanation": "Students will collaborate with a real-world client, identifying its stakeholders and their needs. The project involves building a cross-platform application (web and mobile) using PostgreSQL, FastAPI, React, and React Native."
+      "explanation": "It is graded primarily on quality, with written feedback. A smaller feature done well counts for more than a large one that's fragile."
     },
     {
       "id": "q5",
-      "question": "What is emphasized in Phase 2 (Building New Features)?",
+      "question": "Can sprint work be turned in late?",
       "options": [
-        "Working on similar features as other teams",
-        "Individual work without collaboration",
-        "Collaboration at scale, integration and coordination, managing tradeoffs",
-        "Avoiding client interaction"
+        "Yes, with a 20% penalty",
+        "Yes, within one week",
+        "No, it is never accepted late",
+        "Yes, if the team agrees"
       ],
       "correct": 2,
-      "explanation": "Phase 2 emphasizes collaboration at scale, integration and coordination, managing tradeoffs between scope, quality, and time, and delivering a coherent product to a real stakeholder."
+      "explanation": "Sprint work is never accepted late."
     },
     {
       "id": "q6",
-      "question": "Why is regular attendance essential in this course?",
+      "question": "How many class meetings can you miss without a grade penalty?",
       "options": [
-        "Because all lectures are recorded and attendance is optional",
-        "Because learning depends heavily on in-person participation, critique, and collaboration",
-        "Because there are no assignments outside of class",
-        "Because the final exam is worth 100% of the grade"
+        "None",
+        "Up to 2",
+        "Up to 3",
+        "Any number, with a doctor's note"
       ],
       "correct": 1,
-      "explanation": "Because this is a studio course, learning depends heavily on in-person participation, critique, and collaboration. Many skills required to deliver value to a client can only be practiced in a shared, synchronous setting."
+      "explanation": "You may miss up to 2 class meetings, with no documentation or explanation needed."
     },
     {
-        "id": "q7",
-        "question": "What happens after three (3) unexcused absences?",
-        "options": [
-          "The student is automatically withdrawn from the course",
-          "The student receives a formal warning that they are at risk of failing the course",
-          "No action is taken",
-          "The student's grade is automatically reduced by one letter"
-        ],
-        "correct": 1,
-        "explanation": "After three (3) unexcused absences, the student will receive a formal warning that they are at risk of failing the course due to insufficient participation in required studio work."
-      },
+      "id": "q7",
+      "question": "What happens at your third absence, and each one after it?",
+      "options": [
+        "A warning email only",
+        "Your final course grade drops by one half-letter grade",
+        "You are withdrawn from the course",
+        "You lose one homework score"
+      ],
+      "correct": 1,
+      "explanation": "Beginning with the third absence, each additional missed class lowers your final course grade by one half-letter grade. Religious observances and approved accommodations are handled under University Policies."
+    },
     {
       "id": "q8",
-      "question": "What happens after four (4) or more unexcused absences?",
+      "question": "What is true about using AI to develop software in this course?",
       "options": [
-        "The student automatically passes the course",
-        "No action is taken",
-        "One or more actions may occur: reduction/cap on participation credit, removal from team-based work, or recommendation to withdraw",
-        "The student receives extra credit"
+        "It is required for everyone",
+        "It is forbidden all semester",
+        "It is optional, but everyone is expected to understand agentic workflows",
+        "You must declare one choice for the whole semester"
       ],
       "correct": 2,
-      "explanation": "After four (4) or more unexcused absences, one or more of the following actions may occur: reduction or cap on participation credit, removal from team-based work and reassignment to an individual alternative, or recommendation to withdraw from the course."
+      "explanation": "You are not required to use AI. Everyone is expected to understand agentic development workflows, you choose how you implement your own work, and the learning objectives and grading criteria are the same."
     },
     {
       "id": "q9",
-      "question": "What is assessed in Code Reviews?",
+      "question": "What must you do with anything you submit, however it was produced?",
       "options": [
-        "The correctness of every line of code",
-        "Substantive review comments that address behavior, design, testing, or tradeoffs",
-        "Only spelling and grammar",
-        "The number of comments made"
+        "Nothing extra if a tool wrote it",
+        "Understand it, explain it, review and test it",
+        "List every prompt you used",
+        "Only check that it compiles"
       ],
       "correct": 1,
-      "explanation": "Code Reviews are assessed for substance and engagement (e.g., questions about behavior, design tradeoffs, or testing), not for 'correctness.'"
+      "explanation": "Understand what you submit and be able to explain it, review and test it before committing, and say in your pull request what AI helped with (\"none\" is fine)."
     },
     {
       "id": "q10",
-      "question": "How are students evaluated in this course?",
+      "question": "A classmate is presenting and you get a message from a friend. What does professional conduct in this course look like?",
       "options": [
-        "Solely based on team output",
-        "Solely based on individual work with no team collaboration",
-        "As individual contributors working within team-based projects",
-        "Based only on final exam performance"
+        "Reply quickly on your laptop, since you can listen at the same time",
+        "Check your socials once the message is answered, as long as you stay quiet",
+        "Leave it for later and give the speaker your attention; if it's urgent, step outside",
+        "Keep your phone face up on the table so you don't miss anything"
       ],
       "correct": 2,
-      "explanation": "Students are evaluated as individual contributors working within team-based projects. You will collaborate closely with others, but your grade is not determined solely by your team's output. Assessment is based on observable individual contributions made in a team context."
-    },
-    {
-      "id": "q11",
-      "question": "Which of the following is assessed at the individual level?",
-      "options": [
-        "Integrated system behavior",
-        "Sprint demos and milestones",
-        "Pull Requests (PRs) authored by you",
-        "Client-facing deliverables"
-      ],
-      "correct": 2,
-      "explanation": "Pull Requests (PRs) are assessed at the individual level. Your authored PRs will be evaluated for clarity of intent, scope, correctness, use of tests, and adherence to project conventions."
-    },
-    {
-      "id": "q12",
-      "question": "What is one of the learning objectives of this course?",
-      "options": [
-        "To memorize all programming languages",
-        "To contribute effectively to an existing software system",
-        "To work only on new projects from scratch",
-        "To avoid using tests"
-      ],
-      "correct": 1,
-      "explanation": "One learning objective is to contribute effectively to an existing software system, including understanding and working within established architectural patterns, and making scoped, testable changes using professional workflows."
-    },
-    {
-      "id": "q13",
-      "question": "What is the relationship between strong team outcomes and individual grades?",
-      "options": [
-        "Strong team outcomes automatically guarantee high individual grades",
-        "Strong individual effort overrides lack of participation in required studio work",
-        "Strong team outcomes do not automatically guarantee high individual grades, and strong individual effort does not override lack of participation",
-        "Individual grades are completely independent of team outcomes"
-      ],
-      "correct": 2,
-      "explanation": "Strong team outcomes do not automatically guarantee high individual grades, and strong individual effort does not override a lack of participation in required studio work. Grades reflect how you contribute, not just what the team produces."
+      "explanation": "Be present: keep your phone away, close unrelated tabs and apps, and lower your laptop lid when others are speaking. If something urgent comes up, step outside. Multitasking affects your participation grade. Approved accommodations apply as specified in your Letter of Accommodation."
     }
   ]
 }
-

@@ -3,16 +3,16 @@ title: "GitHub Issues & Branch Protection"
 group: "How To Guides"
 group_order: 2
 order: 4
-quicklink: 0
+quick_link: 0
 ---
 
 This guide covers GitHub branch protection rules and using the issue tracker for team coordination. Branch protection rules enforce good Git practices by preventing direct pushes to `main`, requiring pull request reviews, and ensuring code quality checks pass before merging.
 
-## 1. Using the Issue Tracker
+## Using the Issue Tracker
 
 GitHub Issues help your team organize work, track progress, and coordinate tasks. Use issues to break down assignments into manageable tasks and assign work to team members.
 
-### 1.1. Creating Issues
+## Creating Issues
 
 **When to create an issue:**
 - Breaking down a homework assignment into tasks
@@ -35,7 +35,7 @@ GitHub Issues help your team organize work, track progress, and coordinate tasks
 - ❌ "Stuff to do"
 - ❌ "Help"
 
-### 1.2. Issue Templates
+## Issue Templates
 
 Create issue templates for common task types:
 
@@ -59,7 +59,7 @@ Brief description of the feature
 Links to related issues or PRs
 ```
 
-### 1.3. Linking Issues to Pull Requests
+## Linking Issues to Pull Requests
 
 When creating a PR, reference the related issue:
 
@@ -76,7 +76,7 @@ Adds tests for the login endpoint
 Closes #45
 ```
 
-### 1.4. Using Issues for Task Assignment
+## Using Issues for Task Assignment
 
 **Best practices:**
 - Create one issue per task (not one issue for everything)
@@ -92,11 +92,11 @@ Closes #45
 4. Reference the issue in your PR: "Closes #45"
 5. Issue auto-closes when PR is merged
 
-## 2. Branch Protection Rules
+## Branch Protection Rules
 
 Branch protection rules enforce good Git practices by preventing direct pushes to `main`, requiring pull request reviews, and ensuring code quality checks pass before merging.
 
-### 2.1. Why Use Branch Protection?
+## Why Use Branch Protection?
 
 Branch protection rules:
 - **Prevent direct pushes to main**: Forces all changes through pull requests
@@ -107,7 +107,7 @@ Branch protection rules:
 
 **Who sets this up?** Usually one team member (often the person who forked the repository) sets up branch protection rules for the team.
 
-### 2.2. Setting Up Branch Protection
+## Setting Up Branch Protection
 
 1. Go to your repository → **Settings** → **Branches**
 2. Click **Add rule** or **Add branch protection rule**
@@ -121,7 +121,7 @@ Branch protection rules:
    - **Require status checks to pass before merging**: Check this if you have CI/CD
 4. Click **Create** to save
 
-### 2.3. What This Means for Your Team
+## What This Means for Your Team
 
 **Required reviews:** You cannot merge your own PR without at least one approval. Workflow: Create PR → Request review → Teammate approves → Rebase onto latest `main` → Merge.
 
@@ -136,7 +136,7 @@ git push origin feature/my-feature --force-with-lease
 **Status checks:** If you have CI/CD, tests and linting must pass before merging. GitHub shows checkmarks (✅) when all checks pass.
 
 
-## 3. Best Practices
+## Best Practices
 
 **Always work on feature branches:** Create a branch for each task, make changes, push, create PR, get review, rebase, then merge.
 

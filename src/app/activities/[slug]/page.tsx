@@ -4,6 +4,10 @@ import { extractQuizSlugs } from '@/lib/embeds';
 import { parseActivitySections } from '@/lib/activity-sections';
 import type { EmbeddedQuiz } from '@/components/embeds/EmbedContext';
 import { generateStaticParamsForContentType, validatePostForRender } from '@/lib/static-params';
+import MeetingMaterials from '@/components/MeetingMaterials';
+import { getTopics } from '@/lib/topics';
+import { baseTopics } from '../../../../content/config/schedule';
+import { MeetingData } from '@/components/schedule-entry/types';
 import CoursePageLayout from '@/components/CoursePageLayout';
 import TableOfContents from '@/components/TableOfContents';
 import MarkdownContent from '@/components/MarkdownContent';
@@ -52,8 +56,38 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
 
     const { introHtml, sections } = parseActivitySections(postData.content);
     const showToc = postData.toc !== false;
-    const meta = postData.due_date ? <>Due {formatDate(postData.due_date)} at 11:59pm</> : postData.excerpt;
+    const due = postData.due_date ? <>Due {formatDate(postData.due_date)} at 11:59pm</> : postData.excerpt;
+    // Week numbers come from the schedule, which does not count spring break.
+    const week = baseTopics
+      .flatMap((topic) => topic.weeks)
+      .find((w) => w.meetings.some((m) => m.isoDate === postData.start_date));
+    const meta = postData.start_date ? (
+      <>
+        <span className="font-semibold text-ink">
+          {week?.number
+            ? `Week ${week.number}: ${formatDate(postData.start_date)}`
+            : formatDate(postData.start_date)}
+        </span>
+        {postData.due_date && <> · {due}</>}
+      </>
+    ) : due;
     const contentClass = isFinalStudyGuide ? 'activity-content final-study-guide' : 'activity-content';
+
+    // Daily agendas show their meeting's materials, without a link to themselves.
+    let meeting: MeetingData | undefined;
+    if (postData.agenda === 1) {
+      const meetings = (await getTopics()).flatMap((topic) => topic.meetings);
+      const match = meetings.find((m) => m.isoDate === postData.start_date);
+      if (match) {
+        meeting = {
+          ...match,
+          activities: match.activities?.filter((a) => a.url !== `/activities/${slug}/`),
+        };
+      }
+    }
+
+    // The quiz reminder sits inside "Next Steps"; pages without one show it at the end.
+    const nextSteps = sections.findLast((s) => /next steps/i.test(s.title));
 
     return (
       <CoursePageLayout>
@@ -102,12 +136,13 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                   />
                 </div>
               )}
+              {meeting && <MeetingMaterials meeting={meeting} />}
             </header>
 
             {sections.map((section) => (
               <section
                 key={section.id}
-                className="activity-card rounded-2xl border border-line bg-white p-6 dark:bg-[#12202e] sm:p-7"
+                className={section.isGroup ? 'px-1 pt-4' : 'activity-card rounded-2xl border border-line bg-white p-6 dark:bg-[#12202e] sm:p-7'}
               >
                 <div className="flex items-center gap-3.5">
                   {section.number !== null && (
@@ -118,9 +153,8 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                   <h2
                     id={section.id}
                     className="scroll-mt-24 font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl"
-                  >
-                    {section.title}
-                  </h2>
+                    dangerouslySetInnerHTML={{ __html: section.titleHtml }}
+                  />
                 </div>
                 {section.html && (
                   <div className="course-prose mt-4 text-sm leading-relaxed text-muted">
@@ -131,8 +165,11 @@ export default async function AssignmentPage({ params }: AssignmentPageProps) {
                     />
                   </div>
                 )}
+                {meeting && section === nextSteps && <MeetingMaterials meeting={meeting} quizReminder />}
               </section>
             ))}
+
+            {meeting && !nextSteps && <MeetingMaterials meeting={meeting} quizReminder />}
 
             {quizData && quizData.draft !== 1 && (
               <div className="rounded-2xl border border-line bg-white p-6 dark:bg-[#12202e]">

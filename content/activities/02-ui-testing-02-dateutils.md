@@ -1,8 +1,8 @@
 ---
 title: "UI Testing: DateUtils (unit tests)"
-start_date: "2027-02-16"
+start_date: "2027-02-09"
 type: "activity"
-draft: 0
+draft: 1
 ordering: 2
 heading_max_level: 3
 ---
@@ -22,7 +22,7 @@ From `ui/`:
 docker exec -it app_frontend npm test
 ```
 
-## 1. Open the file you’re testing
+## Open the file you’re testing
 
 Open: `ui/src/utils/dateUtils.ts`
 
@@ -30,13 +30,13 @@ Identify the exported (i.e., public) functions:
 - formatAge(age)
 - formatLastActive(date)
 
-## 2. Create the test file
+## Create the test file
 
 Create:
 - `ui/src/utils/__tests__/dateUtils.test.ts`
 
 
-## 3. Starter tests (copy/paste)
+## Starter tests (copy/paste)
 
 These tests cover the most important branches and edge cases.
 
@@ -81,7 +81,7 @@ describe('dateUtils.formatLastActive', () => {
 });
 ```
 
-### 4. Breaking Down the Structure
+## Breaking Down the Structure
 
 1. **`describe`** - Groups related tests together
    - First `describe` creates a test suite (usually named after the module)
@@ -100,7 +100,7 @@ describe('dateUtils.formatLastActive', () => {
 4. **`beforeEach`** - Not used here but worth mentioning: Runs before each test
    - Useful for resetting state, clearing localStorage, etc.
 
-## 5. Your Task: Add “today” and “yesterday” cases
+## Your Task: Add “today” and “yesterday” cases
 
 `formatLastActive` is time-sensitive. The simplest approach is to build dates relative to “now”.
 
@@ -108,7 +108,7 @@ Add tests like:
 - A date from 2 minutes ago ⇒ `"2 minutes ago"` (or “Just now” depending on boundary)
 - A date from yesterday ⇒ `"Yesterday"`
 
-## 6. Run and iterate
+## Run and iterate
 
 ```bash
 docker exec -it app_frontend npm test

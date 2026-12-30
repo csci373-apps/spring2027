@@ -23,7 +23,7 @@ Before you begin, make sure you have:
 
 ## Installation
 
-### 1. Clone and Navigate to the Project
+## Clone and Navigate to the Project
 
 ```bash
 # Navigate to the mobile directory
@@ -40,7 +40,7 @@ This installs all the required packages including:
 - TypeScript
 - And all other dependencies
 
-### 2. Configure Environment Variables
+## Configure Environment Variables
 
 Create a `.env` file in the `mobile/` directory:
 
@@ -70,7 +70,7 @@ The backend of your mobile app is running on your local computer (FastAPI, typic
 
   Note that because your network IP address is dynamic, you may need to run this again when switching to a new network after disconnecting.
 
-### 3. Verify Installation
+## Verify Installation
 
 Check that everything is installed correctly:
 

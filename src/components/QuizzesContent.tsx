@@ -13,6 +13,7 @@ export interface QuizListItem extends QuizMetadata {
   quizData: QuizData | null;
   cheatsheetContent: string | null;
   weekNumber?: number;
+  questionCount?: number;
 }
 
 type QuizScores = Record<string, { score: number; total: number }>;
@@ -86,9 +87,9 @@ export default function QuizzesContent({ quizzes, metadata, quickLinks }: Quizze
         </span>
         <span className="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
           <span className="block text-sm font-semibold">{quiz.quizName}</span>
-          {quiz.quizData && (
+          {quiz.questionCount !== undefined && (
             <span className="block text-sm text-muted">
-              {quiz.quizData.questions.length} {quiz.quizData.questions.length === 1 ? 'question' : 'questions'}
+              {quiz.questionCount} {quiz.questionCount === 1 ? 'question' : 'questions'}
             </span>
           )}
         </span>

@@ -32,14 +32,12 @@ export default function MeetingReadings({
   checklist = NO_CHECKLIST,
   enableChecklist = false,
 }: MeetingReadingsProps) {
-  const dueLabel = date.replace(/^Tu,/, 'Tue,').replace(/^Th,/, 'Thu,');
-
   return (
     <>
       <ReadingsList
         readings={readings}
         isOptional={false}
-        title={`Required reading (complete before ${dueLabel})`}
+        title="Required readings"
         meetingKey={meetingKey}
         checklist={checklist}
         enableChecklist={enableChecklist}
@@ -47,7 +45,7 @@ export default function MeetingReadings({
       <ReadingsList
         readings={optionalReadings}
         isOptional={true}
-        title={`Optional reading (for ${dueLabel})`}
+        title="Optional readings"
         meetingKey={meetingKey}
         checklist={checklist}
         enableChecklist={enableChecklist}

@@ -1,20 +1,31 @@
 ---
-title: "Domain Modeling"
-start_date: "2027-01-28"
+title: "Agenda: Designing Data Models and APIs"
+start_date: "2027-01-26"
 type: "activity"
-draft: 0
+draft: 1
 heading_max_level: 3
+ordering: 0
+agenda: 1
 ---
 
-> ## Learning Objectives
->
-> By the end of this session, you will:
-> - Understand how to design database models and relationships
-> - Be able to identify tradeoffs in relationship design
-> - Be able to create a domain model before coding
-> - Understand how models, schemas, and routes work together
+## Goals
 
-## 1. What is Domain Modeling? (10 minutes)
+- Design database models and relationships, and explain the tradeoffs
+- Create a domain model, endpoints and a test plan before coding
+- Understand how models, schemas and routes work together
+- Apply design principles (cohesion, coupling, DRY and size) to refactor safely
+
+## Agenda (100 minutes)
+
+1. What is domain modeling? (10 min)
+1. Types of relationships (10 min)
+1. Design activity: course module system (20 min)
+1. Planning your implementation (5 min)
+1. What makes code good? (20 min)
+1. Start the refactoring exercise in pairs (30 min)
+1. Review and questions (5 min)
+
+## What is Domain Modeling? (10 minutes)
 
 **Domain modeling** is designing your database structure before you write code. It's about understanding:
 - What **entities** (things) you need to store
@@ -83,7 +94,7 @@ The database has three tables:
 **Key Point:** When you have a many-to-many relationship, you need an association table to connect the two entities. The association table stores the foreign keys to both entities. In the example above, the `user_groups` association table is what makes the many-to-many relationship work. It stores pairs of `(user_id, group_id)` to track which users belong to which groups.
 
 
-## 2. Types of Relationships (15 minutes)
+## Types of Relationships (10 minutes)
 
 ### One-to-Many (1:N)
 
@@ -129,11 +140,11 @@ class Profile(Base):
 
 **Key Point:** Choose the relationship type based on your needs. Ask: "Can one X have many Y? Can one Y have many X?"
 
-## 3. Design Activity: Course Module System (20 minutes)
+## Design Activity: Course Module System (20 minutes)
 
 ### First: Read the Context
 
-Before discussing, read [HW2](/spring2026/assignments/hw02-new-model-api), Section 1: "Domain Model Design" (specifically the yellow block). This will give you the context about the Course-Module system you'll be designing.
+Before discussing, read [HW3](/assignments/hw03), the "Domain Model Design" section (specifically the yellow block). This will give you the context about the Course-Module system you'll be designing.
 
 **Take 2 minutes to read it now.**
 
@@ -154,13 +165,13 @@ Take 5 minutes to discuss / sketch out ideas, then we'll share ideas as a class.
 
 ### For Your Homework
 
-**You'll do the full domain model design for HW2.** See **HW2, Section 1.1: "Deliverable: Model drawing + notes"** for the complete requirements. Today's discussion should help you think through the key decisions you'll need to make.
+**You'll do the full domain model design for HW3.** See **"Deliverable: Model drawing + design document" in HW3** for the complete requirements. Today's discussion should help you think through the key decisions you'll need to make.
 
-## 4. Planning Your Implementation (15 minutes)
+## Planning Your Implementation (5 minutes)
 
-### What You'll Build for HW2
+### What You'll Build for HW3
 
-For HW2, you'll implement **Module CRUD endpoints**:
+For HW3, you'll implement **Module CRUD endpoints**:
 - Create, read, update, delete modules
 - You won't implement Posts or Progress yet, but your design should anticipate them
 
@@ -180,7 +191,233 @@ Even though you're only implementing Module CRUD, your model should:
 
 **Key Point:** Design for the future, implement incrementally.
 
-## 5. Review & Questions (10 minutes)
+## What Makes Code "Good"?
+
+Good code is code that's easy to understand and easy to change. Good code is clear, has good test coverage, is maintainable, and works.
+
+There are principles that help us write good code. These principles are guidelines, not rules. They help us make decisions when coding. Today, we'll learn four key principles, then use them in the refactoring exercise.
+
+**Assigned Reading:** See [Clean Code Best Practices](/resources/howto-05-clean-code) for a comprehensive reference guide.
+
+
+## Cohesion
+
+Cohesion is how well the parts of a module/class/function work together.
+
+- **Low cohesion:** Parts of the class do unrelated things
+- **High cohesion:** All parts work toward one goal
+
+## Low cohesion example
+
+```python
+# Low cohesion: Does too many things
+class UserService:
+    def create_user(self, username, email, password):
+        # Create user logic
+        pass
+    
+    def send_email(self, to, subject, body):
+        # Email logic (unrelated to user creation)
+        pass
+    
+    def calculate_statistics(self):
+        # Statistics logic (unrelated to user creation)
+        pass
+```
+
+## High cohesion example
+
+```python
+# High cohesion: Does one thing well
+class UserService:
+    def create_user(self, username, email, password):
+        # Create user logic
+        pass
+    
+    def update_user(self, user_id, data):
+        # Update user logic
+        pass
+    
+    def delete_user(self, user_id):
+        # Delete user logic
+        pass
+```
+
+> **Takeaway:** High cohesion means each class/function has **one clear responsibility**.
+
+## Coupling
+
+**Coupling** is how much one module depends on another.
+- **Low coupling:** Modules are independent (Good)
+- **High coupling:** Modules are tightly connected
+
+
+## High coupling
+
+```python
+# High coupling: Directly depends on database
+class UserService:
+    def get_user(self, user_id):
+        db = get_db()
+        return db.query(User).filter(User.id == user_id).first()
+```
+
+## Low coupling
+
+```python
+# Low coupling: Depends on abstraction
+class UserService:
+    def __init__(self, user_repository):
+        self.user_repository = user_repository
+    
+    def get_user(self, user_id):
+        return self.user_repository.find_by_id(user_id)
+```
+
+> **Takeaway:** Low coupling means changes in one module don't break others.
+
+## DRY (Don't Repeat Yourself)
+
+**DRY** stands for "Don't Repeat Yourself."
+- **Why:** Repeated code is hard to maintain
+- **When:** Extract common code into functions/classes
+
+## Not Dry
+
+```python
+# Not DRY: Repeated code
+def create_group(name, description):
+    # Validation logic
+    if not name or len(name) > 100:
+        raise ValueError("Invalid name")
+    if description and len(description) > 1000:
+        raise ValueError("Invalid description")
+    # Create logic
+    group = Group(name=name, description=description)
+    db.add(group)
+    db.commit()
+    return group
+
+def create_course(title, description):
+    # Validation logic (repeated!)
+    if not title or len(title) > 200:
+        raise ValueError("Invalid title")
+    if description and len(description) > 1000:
+        raise ValueError("Invalid description")
+    # Create logic
+    course = Course(title=title, description=description)
+    db.add(course)
+    db.commit()
+    return course
+```
+
+## Dry
+Adding a helper function to handle validation consistently:
+
+```python
+# DRY: Extract common code
+def validate_text_field(value, field_name, max_length):
+    if not value or len(value) > max_length:
+        raise ValueError(f"Invalid {field_name}")
+
+def create_group(name, description):
+    validate_text_field(name, "name", 100)
+    validate_text_field(description, "description", 1000)
+    group = Group(name=name, description=description)
+    db.add(group)
+    db.commit()
+    return group
+
+def create_course(title, description):
+    validate_text_field(title, "title", 200)
+    validate_text_field(description, "description", 1000)
+    # Create logic
+    course = Course(title=title, description=description)
+    db.add(course)
+    db.commit()
+    return course
+```
+
+> **Takeaway:** DRY means extract common code, but don't over-abstract.
+
+## Size
+
+**Size** refers to how long functions/classes are.
+- **Small is better:** Easier to understand, test, and maintain
+- **Rule of thumb:** Functions < 20 lines, classes < 200 lines
+
+## Too Long
+
+```python
+# Too long: Hard to understand
+def process_user_registration(username, email, password, profile_data):
+    # 50 lines of validation
+    # 30 lines of database operations
+    # 20 lines of email sending
+    # 15 lines of logging
+    # Total: 115 lines!
+
+```
+
+## Better
+
+```python
+# Better: Break into smaller functions
+def validate_registration_data(username, email, password):
+    # 10 lines
+    pass
+
+def create_user_account(username, email, password):
+    # 15 lines
+    pass
+
+def send_welcome_email(email):
+    # 10 lines
+    pass
+
+def process_user_registration(username, email, password, profile_data):
+    validate_registration_data(username, email, password)
+    user = create_user_account(username, email, password)
+    send_welcome_email(email)
+    return user
+```
+
+> **Takeaway:** Small functions are easier to understand, test, and maintain.
+
+## Other Considerations
+
+- **Magic Numbers:** Hard-coded values with unclear meaning (extract to named constants)
+- **Unclear Names:** Variables/functions that don't clearly describe what they do
+- **Deep Nesting:** Multiple levels of if/for/while statements (use early returns or extract functions)
+- **Excessive Comments:** Comments explaining *what* code does (code should be self-explanatory; comments should explain *why*)
+- **Too Many Function Arguments:** Functions with many parameters (consider using objects/structs)
+- **Global Variables:** Using global state instead of passing data as arguments (makes code harder to test)
+- **Side Effects:** Functions that modify state outside their scope (mutate globals, modify inputs, change database) - prefer pure functions when possible
+
+See [Clean Code Best Practices](/resources/howto-05-clean-code) for a comprehensive reference guide.
+
+
+> ## Summary
+> 
+> - **Cohesion:** One responsibility per class/function
+> - **Coupling:** Minimize dependencies
+> - **DRY:** Don't repeat code
+> - **Size:** Keep functions and classes small
+> 
+> **These principles help us write maintainable code.**
+
+## Activity: Start the Refactoring Exercise (30 minutes)
+
+Work with your partner on the exercise linked from [HW2](/assignments/hw02).
+
+<!-- .info -->
+> **Instructions:**
+> 1. Run the tests first, so you know they pass before you change anything
+> 2. One person types while the other reviews, then switch
+> 3. Name the problem (cohesion, coupling, DRY or size) before you fix it
+> 4. Make one small change at a time and run the tests again
+
+## Review & Questions (5 minutes)
 
 ### Common Questions
 
@@ -207,7 +444,7 @@ Ask yourself two questions:
 - Test that relationships work (e.g., can you query `course.modules`?)
 
 
-## 6. SQLAlchemy Query Practice
+## SQLAlchemy Query Practice (after class)
 If you want some practice with querying, create a file called `sqa_practice.py` inside of your `backend` directory and paste in the code shown below. To run this code:
 
 ```bash
@@ -480,11 +717,24 @@ if __name__ == "__main__":
     asyncio.run(practice_queries())
 ```
 
-## 7. Next Steps
+## Next Steps
 
-- **Today:** Design your domain model for HW2
-- **Tuesday:** Implementation studio - we'll build together
-- **HW2:** Implement Module CRUD based on your design
+### Today
+
+Design your domain model for HW3
+
+### Thursday
+
+React I - components, state and props
+
+### HW2
+
+Finish the refactoring exercise. Due Monday, Feb 1 at 11:59PM.
+
+### HW3
+
+Implement Module CRUD based on your design
+
 
 ## Resources
 

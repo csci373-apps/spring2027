@@ -41,6 +41,8 @@ export interface Assignment {
 }
 
 export interface MeetingData {
+  agendaUrl?: string;
+  hasAgenda?: boolean;
   date: string;
   type?: string;
   topic: string;

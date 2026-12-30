@@ -98,7 +98,7 @@ export default async function ResourcePage({ params }: PageProps) {
             {sections.map((section) => (
               <section
                 key={section.id}
-                className="activity-card rounded-2xl border border-line bg-white p-6 dark:bg-[#12202e] sm:p-7"
+                className={section.isGroup ? 'px-1 pt-4' : 'activity-card rounded-2xl border border-line bg-white p-6 dark:bg-[#12202e] sm:p-7'}
               >
                 <div className="flex items-center gap-3.5">
                   {section.number !== null && (
@@ -109,9 +109,8 @@ export default async function ResourcePage({ params }: PageProps) {
                   <h2
                     id={section.id}
                     className="scroll-mt-24 font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl"
-                  >
-                    {section.title}
-                  </h2>
+                    dangerouslySetInnerHTML={{ __html: section.titleHtml }}
+                  />
                 </div>
                 {section.html && (
                   <div className="course-prose mt-4 text-sm leading-relaxed text-muted">

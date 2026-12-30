@@ -35,7 +35,7 @@
   --font-size-body: var(--font-size-base);   /* long-form reading text, callouts */
   --font-size-small: var(--font-size-sm);    /* captions, cards, UI labels */
   --font-size-h2: var(--font-size-xl);       /* headings inside prose */
-  --font-size-h3: var(--font-size-lg);
+  --font-size-h3: var(--font-size-xl);
   --font-size-h4: var(--font-size-base);
   --font-size-callout-heading: var(--font-size-lg);
   --line-height-body: 1.7;
@@ -2007,6 +2007,11 @@ blockquote.practice,
   max-width: var(--measure);
 }
 
+/* Opt out with <!-- .full-width -->, so a callout lines up with code blocks. */
+.course-page .course-prose blockquote.full-width {
+  max-width: none;
+}
+
 .course-page .course-prose h2,
 .course-page .course-prose h3,
 .course-page .course-prose h4 {
@@ -2111,6 +2116,11 @@ blockquote.practice,
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* {% homework-list %} links are a plain list, so not bold */
+.course-page .course-prose .homework-list a {
+  font-weight: 400;
 }
 
 .course-page .course-prose img {
@@ -2226,4 +2236,24 @@ html blockquote:not(.practice):not(#_) > :first-child {
   :is(.course-prose, .prose, .assignment-page, .activity-content) :not(pre) > code {
     overflow-wrap: anywhere;
   }
+}
+
+/* On the schedule the day's title leads; reading lists stay quiet. */
+.schedule-content .reading-heading,
+.schedule-content .reading-citation {
+  color: var(--color-muted);
+}
+
+.schedule-content .reading-heading {
+  font-weight: 500;
+}
+
+.schedule-content .reading-list {
+  margin-top: 0.75rem;
+}
+
+/* One size for every H3, including those in callout boxes and collapsible
+   summaries. Small interface labels marked text-sm keep their own size. */
+html h3:not([class*="text-sm"]) {
+  font-size: var(--font-size-h3) !important;
 }

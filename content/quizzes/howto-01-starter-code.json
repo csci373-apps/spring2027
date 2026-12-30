@@ -1,6 +1,7 @@
 {
+  "draft": 1,
   "quizName": "Starter Code Setup Quiz",
-  "start_date": "2027-01-19",
+  "start_date": "2027-01-14",
   "questions": [
     {
       "id": "q1",

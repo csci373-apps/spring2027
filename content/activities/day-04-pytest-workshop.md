@@ -1,23 +1,30 @@
 ---
-title: "Pytest Workshop"
+title: "Agenda: Testing the API with pytest"
 start_date: "2027-01-21"
 type: "activity"
-draft: 0
+draft: 1
 heading_max_level: 3
+ordering: 0
+agenda: 1
 ---
 
-> ## Learning Objectives
->
-> By the end of this session, you will:
-> - Understand what pytest is and how it works
-> - Know how to read and understand existing tests
-> - Understand the test infrastructure (fixtures, test database)
-> - Be ready to write tests for homework
+## Goals
 
+- Understand what pytest is and how it works
+- Read and understand existing tests
+- Understand the test infrastructure (fixtures, test database)
+- Write contract-level API tests and judge a test by the behavior it asserts
+- Be ready to write tests for homework
 
-## 1. Understanding Behavior Contracts (10 minutes)
+## Agenda (100 minutes)
 
-### 1.1. What is a Behavior Contract?
+1. Behavior contracts (10 min)
+1. Understanding pytest (15 min)
+1. Getting started on homework (20 min)
+1. Write tests for existing endpoints (35 min)
+1. Live critique of one test pull request (20 min)
+
+## Understanding Behavior Contracts (10 minutes)
 
 A **behavior contract** describes what an endpoint does in plain language. It's documentation that helps you understand what an endpoint should do before you test it.
 
@@ -48,7 +55,7 @@ A **behavior contract** describes what an endpoint does in plain language. It's 
 - 422: Validation error
 ```
 
-### 1.2. How is This Different from other kinds of testing?
+## How is This Different from other kinds of testing?
 
 **Contract-level testing** (what we're doing):
 - Tests the API from the **client's perspective** - what happens when you call it?
@@ -66,9 +73,7 @@ A **behavior contract** describes what an endpoint does in plain language. It's 
 - **Contract-level tests** (what we're doing): Test the API interface from the outside, like a client would (e.g., "When I POST to `/users`, do I get a 201 response with the user data?")
 
 
-## 2. Understanding Pytest (15 minutes)
-
-### 2.1. What is pytest?
+## Understanding Pytest (15 minutes)
 
 **pytest** is a testing framework for Python. Tests are functions that assert things are true.
 
@@ -83,7 +88,7 @@ def test_addition():
 docker exec -it app_backend poetry run pytest
 ```
 
-### 2.2 Test Structure: Arrange-Act-Assert
+## Test Structure: Arrange-Act-Assert
 
 The **Arrange-Act-Assert** pattern is a simple way to structure tests that makes them clear and easy to understand:
 
@@ -109,7 +114,7 @@ def test_login_success(client, test_user):
     assert response.json()["token_type"] == "bearer"
 ```
 
-### 2.3 Understanding Fixtures
+## Understanding Fixtures
 
 **Fixtures** are reusable test setup functions that provide test data or resources. They're functions decorated with `@pytest.fixture` that pytest can automatically call and inject into your test functions. The starter code provides these in <a href="https://github.com/csci373-apps/starter-app/blob/main/backend/tests/conftest.py" target="_blank">tests/conftest.py</a>:
 
@@ -127,7 +132,7 @@ def test_something(client, auth_headers, admin_user):
     assert response.status_code == 200
 ```
 
-### 2.4 Reading Existing Tests
+## Reading Existing Tests
 
 **Look at <a href="https://github.com/csci373-apps/starter-app/blob/main/backend/tests/test_users.py" target="_blank">tests/test_users.py</a>** - it shows the pattern:
 - How to structure tests
@@ -138,10 +143,10 @@ def test_something(client, auth_headers, admin_user):
 **Key Point:** Use `test_users.py` as your reference when writing tests for homework.
 
 
-## 3. Getting Started on Homework (20 minutes)
-Please open the <a href="/spring2026/assignments/hw01-backend-tests" target="_blank">HW1</a> instructions.
+## Getting Started on Homework (20 minutes)
+Please open the <a href="/assignments/hw01" target="_blank">HW1</a> instructions.
 
-### 3.1 Review Homework Requirements
+## Review Homework Requirements
 
 **HW1: Backend Tests**
 - Each student tests one resource (Groups, Courses, Users, or Auth)
@@ -149,7 +154,7 @@ Please open the <a href="/spring2026/assignments/hw01-backend-tests" target="_bl
 - Write tests for all endpoints in your resource
 - Create a PR with your tests
 
-### 3.2 What Makes a Good Test?
+## What Makes a Good Test?
 
 1. **Clear test names:** `test_[endpoint]_[scenario]_[expected_result]`
 2. **Test behavior, not implementation:** Test what it does, not how
@@ -157,7 +162,7 @@ Please open the <a href="/spring2026/assignments/hw01-backend-tests" target="_bl
 4. **Use fixtures:** `client`, `auth_headers`, `test_db`, `admin_user`
 5. **Assert specific things:** Check status code AND response structure
 
-### 3.3 Example: Good Test Structure
+## Example: Good Test Structure
 
 ```python
 @pytest.mark.asyncio
@@ -179,14 +184,14 @@ async def test_get_all_users_with_auth(client: AsyncClient, auth_headers, admin_
         assert "password" not in user  # Security check
 ```
 
-### 3.4 Project Management Tips
-* <a href="/spring2026/resources/howto-04-github-branch-rules" target="_blank">GitHub Issues & Branch Protection</a>
+## Project Management Tips
+* <a href="/resources/howto-04-github-branch-rules" target="_blank">GitHub Issues & Branch Protection</a>
 
-### 4. Next Steps
+## Next Steps
 
 Within your team:
 
 1. Setup the Branch rules (one person)
 1. Decide who will work on which endpoints
 1. Each team member should create an Issue for each of the endpoints they are responsible for completing.
-1. See if you can implement your first test. 
+1. See if you can implement your first test.

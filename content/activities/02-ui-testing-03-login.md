@@ -1,8 +1,8 @@
 ---
 title: "UI Testing: LoginPage (component tests)"
-start_date: "2027-02-16"
+start_date: "2027-02-09"
 type: "activity"
-draft: 0
+draft: 1
 ordering: 3
 heading_max_level: 3
 ---
@@ -17,12 +17,12 @@ You’ll practice:
 - Mocking `useAuth` (context dependency)
 - Mocking `useNavigate` + using fake timers (redirect after success)
 
-## 1. Goal
+## Goal
 
 Add component tests for:
 - `ui/src/pages/auth/LoginPage.tsx`
 
-## 2. Setup
+## Setup
 
 From `ui/`:
 
@@ -30,7 +30,7 @@ From `ui/`:
 docker exec -it app_frontend npm test
 ```
 
-## 3. Open the page you’re testing
+## Open the page you’re testing
 
 Open: `ui/src/pages/auth/LoginPage.tsx`
 
@@ -39,16 +39,16 @@ Identify key behaviors:
 - On failed login: shows an error `Alert`
 - On successful login: calls `login(access_token)`, shows success `Alert`, and then navigates to `/` after a timeout
 
-## 4. Create the test file
+## Create the test file
 
 Create:
 - `ui/src/pages/auth/__tests__/LoginPage.test.tsx`
 
-## 5. Starter tests (copy/paste)
+## Starter tests (copy/paste)
 
 This activity is easiest if you do it in **small steps**. Don’t start by copy/pasting a huge test file.
 
-### 5.1. What we’re testing (beginner-friendly minimum)
+## What we’re testing (beginner-friendly minimum)
 
 Required (good beginner set):
 - The form renders (Username, Password, Login button)
@@ -58,7 +58,7 @@ Required (good beginner set):
 Stretch (optional):
 - Verify it navigates to `/` after 500ms (requires mocking navigation + fake timers)
 
-### 5.2. What we need to “fake” in tests
+## What we need to “fake” in tests
 
 `LoginPage` depends on two things outside the component:
 - **`useAuth()`** (so we’ll mock it to supply a fake `API_URL` and a fake `login()` function)
@@ -180,14 +180,14 @@ describe('LoginPage', () => {
 });
 ```
 
-## 6. Add one more test (recommended)
+## Add one more test (recommended)
 
 Pick one:
 - Assert `fetch` was called with the expected URL: `${API_URL}/auth/login`
 - Assert the request body uses `username.trim()` (e.g., `'  alice  '` becomes `'alice'`)
 - Assert the submit button shows a loading state while waiting
 
-## 7. Stretch: test the redirect after 500ms (optional)
+## Stretch: test the redirect after 500ms (optional)
 
 `LoginPage` does `setTimeout(() => navigate('/'), 500)`. To test that, you need:
 - a mocked `useNavigate`
@@ -247,7 +247,7 @@ it('after success: navigates to / after 500ms (stretch)', async () => {
 });
 ```
 
-## 8. Run your tests
+## Run your tests
 
 From `ui/`:
 

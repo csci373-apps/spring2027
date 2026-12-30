@@ -15,6 +15,9 @@ interface QuizzesListProps {
   enableChecklist: boolean;
   isDark: boolean;
   onOpenQuiz: (slug: string) => void;
+  /** Show quizzes as a bulleted list of underlined links. */
+  bulleted?: boolean;
+  heading?: string;
 }
 
 function QuizItem({ 
@@ -24,7 +27,8 @@ function QuizItem({
   checklist,
   enableChecklist,
   isDark,
-  onOpen 
+  onOpen,
+  asLink,
 }: { 
   quiz: Quiz; 
   index: number;
@@ -36,6 +40,7 @@ function QuizItem({
   enableChecklist: boolean;
   isDark: boolean;
   onOpen: (slug: string) => void;
+  asLink: boolean;
 }) {
   const isDraft = quiz.draft === 1 || quiz.quizData?.draft === 1;
   const itemKey = `${meetingKey}-quiz-${index}`;
@@ -98,7 +103,7 @@ function QuizItem({
                 e.stopPropagation();
                 onOpen(quiz.slug);
               }}
-              className={`text-left text-sm font-semibold schedule-link hover:underline ${isChecked ? '!line-through opacity-60' : ''}`}
+              className={`text-left text-sm schedule-link ${asLink ? '!font-bold !text-[var(--link)] underline underline-offset-2' : 'font-semibold hover:underline'} ${isChecked ? '!line-through opacity-60' : ''}`}
             >
               {quiz.title}
             </button>
@@ -129,6 +134,8 @@ export default function QuizzesList({
   enableChecklist,
   isDark,
   onOpenQuiz,
+  bulleted = false,
+  heading = 'Quizzes',
 }: QuizzesListProps) {
   const hasQuizzes = quizzes && quizzes.length > 0;
   const hasScheduleQuizzes = scheduleQuizzes && scheduleQuizzes.length > 0;
@@ -184,8 +191,8 @@ export default function QuizzesList({
 
   return (
     <div className="mb-6">
-      <strong className="text-sm font-bold text-ink">Quizzes</strong>
-      <ul className="!mt-2 !list-none !pl-0">
+      <strong className="text-sm font-bold text-ink">{heading}</strong>
+      <ul className={`!mt-2 ${bulleted ? '!list-disc !pl-5' : '!list-none !pl-0'}`}>
         {/* Render regular quizzes (with quizData) */}
         {hasQuizzes && quizzes!.map((quiz, index) => (
           <li key={index} className="text-sm text-ink">
@@ -196,7 +203,8 @@ export default function QuizzesList({
               checklist={checklist}
               enableChecklist={enableChecklist}
               isDark={isDark}
-              onOpen={onOpenQuiz} 
+              onOpen={onOpenQuiz}
+              asLink={bulleted}
             />
           </li>
         ))}

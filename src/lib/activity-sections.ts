@@ -1,7 +1,11 @@
 export interface ActivitySection {
   id: string;
   title: string;
+  /** The heading's inner markup, keeping badges and anchor spans. */
+  titleHtml: string;
   html: string;
+  /** A heading with no content of its own, which introduces the cards after it. */
+  isGroup: boolean;
   number: number | null;
 }
 
@@ -58,6 +62,7 @@ export function parseActivitySections(html: string): ParsedActivity {
   const introHtml = rawIntro.replace(trailingTagRegex, '').trim();
 
   let sectionNumber = 0;
+  const usedIds = new Map<string, number>();
   const sections: ActivitySection[] = matches.map((match, idx) => {
     const attrs = match[1] || '';
     const rawHeading = stripTags(match[2] || '');
@@ -71,18 +76,23 @@ export function parseActivitySections(html: string): ParsedActivity {
           );
     const hideNumber = noNumberRegex.test(rawHeading) || trailingTagRegex.test(prevSlice);
     const title = rawHeading.replace(noNumberRegex, '').trim();
+    const titleHtml = (match[2] || '').replace(noNumberRegex, '').trim();
     const idMatch = attrs.match(/\bid="([^"]+)"/i);
-    const id = idMatch
+    const baseId = idMatch
       ? idMatch[1].replace(/-no-number$/i, '')
       : slugify(title) || `section-${idx + 1}`;
+    const uses = (usedIds.get(baseId) ?? 0) + 1;
+    usedIds.set(baseId, uses);
+    const id = uses > 1 ? `${baseId}-${uses}` : baseId;
 
     const bodyStart = (match.index ?? 0) + match[0].length;
     const bodyEnd = idx + 1 < matches.length ? (matches[idx + 1].index ?? html.length) : html.length;
     const bodyHtml = html.slice(bodyStart, bodyEnd).replace(trailingTagRegex, '').trim();
 
-    const number = hideNumber ? null : ++sectionNumber;
+    const isGroup = !bodyHtml.replace(/<hr\s*\/?>/gi, '').trim();
+    const number = hideNumber || isGroup ? null : ++sectionNumber;
 
-    return { id, title, html: bodyHtml, number };
+    return { id, title, titleHtml, html: bodyHtml, isGroup, number };
   });
 
   return { introHtml, sections };

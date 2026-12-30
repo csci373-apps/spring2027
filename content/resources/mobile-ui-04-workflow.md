@@ -25,11 +25,11 @@ The app uses:
 - **React Context** for global authentication state
 - **Service Layer** for organized API calls
 
-## 1. App Initialization
+## App Initialization
 
 When the app starts, it goes through a specific initialization sequence:
 
-### 1.1. Root Layout (`app/_layout.tsx`)
+## Root Layout (`app/_layout.tsx`)
 
 The root layout sets up the app's provider hierarchy:
 
@@ -65,7 +65,7 @@ The root layout sets up the app's provider hierarchy:
 
 > **Note:** See [Reference: Deep Dives](#reference-deep-dives) for detailed explanations of providers and provider order.
 
-### 1.2. Entry Point (`app/index.tsx`)
+## Entry Point (`app/index.tsx`)
 
 The entry point checks authentication and routes accordingly:
 
@@ -94,9 +94,9 @@ export default function Index() {
 
 **Note:** `AuthProvider` is only available because the Stack is wrapped in `<AuthProvider>` (defined in `_layout.tsx`). If `AuthProvider` is removed or placed outside the `<Stack>`, this will throw an error.
 
-## 2. Authentication Flow
+## Authentication Flow
 
-### 2.1. Login Process
+## Login Process
 
 1. **User enters credentials** in `app/(auth)/login.tsx`
 2. **Calls `login()` from `AuthContext`**:
@@ -122,7 +122,7 @@ export default function Index() {
    ```
 6. **Navigation updates** - Router automatically navigates to tabs
 
-### 2.2. Protected Routes
+## Protected Routes
 
 Screens that require authentication (e.g., `tabs/courses.tsx`) use the `ProtectedRoute` component:
 
@@ -137,23 +137,23 @@ Screens that require authentication (e.g., `tabs/courses.tsx`) use the `Protecte
 - If not → redirects to login
 - If yes → renders the screen
 
-### 2.3. Token Management
+## Token Management
 
 - **Storage**: Tokens stored in `SecureStore` (native) or `localStorage` (web)
 - **Automatic inclusion**: API client automatically adds token to request headers
 - **Refresh**: `AuthContext` checks token validity on app start
 - **Logout**: Removes token and clears user state
 
-## 3. Navigation
+## Navigation
 
 The app uses **Expo Router** for file-based routing.
 
-### 3.1. Route Groups
+## Route Groups
 
 - **`(auth)/`** - Authentication screens (login, home)
 - **`(tabs)/`** - Main app screens with tab navigation
 
-### 3.2. Tab Navigation
+## Tab Navigation
 
 The `(tabs)/_layout.tsx` defines the bottom tab bar:
 
@@ -175,7 +175,7 @@ The `(tabs)/_layout.tsx` defines the bottom tab bar:
 - Detail screens (like `courses/[id]`) are hidden from tab bar but still accessible
 - Dynamic routes use `[id]` syntax
 
-### 3.3. Navigation Patterns
+## Navigation Patterns
 
 **Navigate to a tab:**
 ```tsx
@@ -197,7 +197,7 @@ router.back();
 router.replace('/(tabs)/home');
 ```
 
-### 3.4. Screen Workflow Example
+## Screen Workflow Example
 
 Let's trace through viewing a course:
 
@@ -246,11 +246,11 @@ export default function CourseDetailScreen() {
 </TouchableOpacity>
 ```
 
-## 4. Data Fetching
+## Data Fetching
 
 The app uses **React Query** (TanStack Query) for all server data fetching.
 
-### 4.1. What is React Query?
+## What is React Query?
 
 React Query is a data-fetching library that simplifies fetching, caching, and updating server state. Instead of manually managing loading states, error handling, and caching with `useState` and `useEffect`, React Query handles this automatically.
 
@@ -262,7 +262,7 @@ React Query is a data-fetching library that simplifies fetching, caching, and up
 
 > **Note:** See [Reference: Deep Dives](#reference-deep-dives) for a detailed explanation of React Query features.
 
-### 4.2. Basic Pattern
+## Basic Pattern
 
 ```tsx
 import { useQuery } from '@tanstack/react-query';
@@ -283,14 +283,14 @@ export default function CoursesScreen() {
 }
 ```
 
-### 4.3. Query Keys
+## Query Keys
 
 Query keys identify cached data:
 - `['userCourses']` - List of user's courses
 - `['course', courseId]` - Specific course details
 - `['groups']` - List of groups
 
-### 4.4. Service Layer
+## Service Layer
 
 API calls are organized in the `services/` directory:
 
@@ -321,7 +321,7 @@ const { data: courses } = useQuery({
 });
 ```
 
-### 4.5. API Client
+## API Client
 
 The `services/api.ts` file provides a centralized API client:
 
@@ -345,34 +345,34 @@ const response = await apiClient.post<Token>('/api/auth/login', {
 });
 ```
 
-## 5. State Management
+## State Management
 
 The app uses a hybrid approach:
 
-### 5.1. React Context (Auth State)
+## React Context (Auth State)
 
 - **What**: Authentication state (user, token)
 - **Where**: `contexts/AuthContext.tsx`
 - **Why**: Global state needed across all screens
 - **Usage**: `const { user, login, logout } = useAuth();`
 
-### 5.2. React Query (Server State)
+## React Query (Server State)
 
 - **What**: Data from API (courses, groups, posts)
 - **Where**: Cached by React Query
 - **Why**: Automatic caching, refetching, synchronization
 - **Usage**: `const { data } = useQuery({ ... });`
 
-### 5.3. Local State (Component State)
+## Local State (Component State)
 
 - **What**: UI state (form inputs, modals, loading)
 - **Where**: `useState` in components
 - **Why**: Component-specific, doesn't need sharing
 - **Usage**: `const [isOpen, setIsOpen] = useState(false);`
 
-## 6. Error Handling
+## Error Handling
 
-### 6.1. API Errors
+## API Errors
 
 The API client handles errors consistently:
 
@@ -387,7 +387,7 @@ try {
 }
 ```
 
-### 6.2. React Query Errors
+## React Query Errors
 
 React Query provides error states:
 
@@ -399,7 +399,7 @@ if (error) {
 }
 ```
 
-### 6.3. Global Error Boundary
+## Global Error Boundary
 
 The `ErrorBoundary` component catches unhandled errors:
 
@@ -409,9 +409,9 @@ The `ErrorBoundary` component catches unhandled errors:
 </ErrorBoundary>
 ```
 
-## 7. Common Patterns
+## Common Patterns
 
-### 7.1. Pull-to-Refresh
+## Pull-to-Refresh
 
 Pull-to-refresh allows users to manually refresh data by dragging down on a scrollable list. This is a common mobile pattern that gives users control over when to fetch fresh data from the server.
 
@@ -427,7 +427,7 @@ const { data, refetch, isRefetching } = useQuery({ ... });
 </ScrollView>
 ```
 
-### 7.2. Loading States
+## Loading States
 
 Loading states show users that data is being fetched, preventing confusion when the screen appears empty or unresponsive. React Query's `isLoading` flag makes it easy to display a spinner or skeleton screen while data loads.
 
@@ -439,7 +439,7 @@ if (isLoading) {
 }
 ```
 
-### 7.3. Empty States
+## Empty States
 
 Empty states are displayed when a list or data collection has no items to show. Instead of showing a blank screen, you can provide helpful messaging that explains why there's no data and what the user can do next.
 
@@ -449,9 +449,9 @@ if (!data || data.length === 0) {
 }
 ```
 
-## 8. Reference: Deep Dives
+## Reference: Deep Dives
 
-### 8.1. What is a Provider?
+## What is a Provider?
 
 A **provider** is a React component that uses React Context to make data or functionality available to all its child components. Instead of passing data through props at every level, providers allow you to:
 
@@ -474,7 +474,7 @@ function MyComponent() {
 }
 ```
 
-### 8.2. Does Provider Order Matter?
+## Does Provider Order Matter?
 
 Yes, but with some flexibility:
 
@@ -493,7 +493,7 @@ Yes, but with some flexibility:
 - No provider depends on another provider's context
 - The current order is a good convention but not strictly required
 
-### 8.3. React Query: Detailed Features
+## React Query: Detailed Features
 
 React Query provides:
 

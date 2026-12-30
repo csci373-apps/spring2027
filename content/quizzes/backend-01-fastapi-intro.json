@@ -1,6 +1,7 @@
 {
+  "draft": 1,
   "quizName": "Intro to FastAPI",
-  "start_date": "2027-01-21",
+  "start_date": "2027-01-19",
   "questions": [
     {
       "id": "q1",

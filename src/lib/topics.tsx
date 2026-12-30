@@ -42,6 +42,10 @@ export interface DiscussionQuestion {
 }
 
 export interface Meeting {
+  isoDate?: string;
+  /** The day's published agenda page, which holds its materials. */
+  agendaUrl?: string;
+  hasAgenda?: boolean;
   date: string;
   type?: string;
   topic: string;
@@ -386,6 +390,9 @@ async function enrichTopicsWithMarkdown(baseTopics: BaseTopicsArray): Promise<To
       
       // Find matching activities
       const matchingActivities = activitiesByDate.get(meetingDateStr) || [];
+      const agenda = matchingActivities.find((a) => a.agenda === 1);
+      if (agenda) meeting.hasAgenda = true;
+      if (agenda && agenda.draft !== 1) meeting.agendaUrl = `/activities/${agenda.id}/`;
       
       // Find matching assignments by assigned_date
       const matchingAssignmentsByAssigned = assignmentsByAssignedDate.get(meetingDateStr) || [];
@@ -564,6 +571,39 @@ async function enrichTopicsWithMarkdown(baseTopics: BaseTopicsArray): Promise<To
     });
   });
   
+  // A due date with no class (homework is due the night before one) gets its own
+  // short row in the week it falls in.
+  const classDates = new Set(
+    enrichedTopics.flatMap((topic) => topic.meetings.map((m) => parseMeetingDate(m.date))),
+  );
+  Array.from(assignmentsByDueDate.entries())
+    .filter(([dateStr]) => !classDates.has(dateStr))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .forEach(([dateStr, assignments]) => {
+      const date = formatDateForMeeting(dateStr);
+      const topic = enrichedTopics.find((t) => t.weeks?.some((w) => w.endDate >= dateStr));
+      const week = topic?.weeks?.find((w) => w.endDate >= dateStr);
+      if (!date || !topic || !week) return;
+
+      const meeting: Meeting = {
+        date,
+        isoDate: dateStr,
+        topic: '',
+        type: 'deadline',
+        due: assignments.map((assignment) => ({
+          titleShort: assignmentTitleShort(assignment.type, assignment.num),
+          title: assignment.title,
+          url: `/assignments/${assignment.id}/`,
+          draft: assignment.draft || 0,
+          type: assignment.type,
+        })),
+      };
+      const byDate = (a: Meeting, b: Meeting) =>
+        (parseMeetingDate(a.date) ?? '').localeCompare(parseMeetingDate(b.date) ?? '');
+      week.meetings = [...week.meetings, meeting].sort(byDate);
+      topic.meetings = [...topic.meetings, meeting].sort(byDate);
+    });
+
   // Find all assignment dates that don't have corresponding meetings
   const allMeetingDates = new Set<string>();
   enrichedTopics.forEach((topic) => {

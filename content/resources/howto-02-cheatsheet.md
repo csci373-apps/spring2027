@@ -3,15 +3,15 @@ title: "Development Cheatsheet"
 group: "How To Guides"
 group_order: 2
 order: 2
-quicklink: 1
+quick_link: 1
 heading_max_level: 2
 ---
 
 Quick reference for common development commands.
 
-## 1. Docker Commands
+## Docker Commands
 
-### 1.1. Starting and Stopping
+## Starting and Stopping
 
 ```bash
 # Start all containers (detached mode)
@@ -37,7 +37,7 @@ docker compose logs -f backend
 docker compose logs -f frontend
 ```
 
-### 1.2. Rebuilding
+## Rebuilding
 
 ```bash
 # Completely rebuild everything (removes images, volumes, and orphans)
@@ -49,7 +49,7 @@ docker compose up --build -d backend
 docker compose up --build -d frontend
 ```
 
-### 1.3. Container Access
+## Container Access
 
 ```bash
 # Access backend container shell
@@ -62,9 +62,9 @@ docker exec -it app_frontend bash
 docker exec -it app_db bash
 ```
 
-## 2. Database Commands
+## Database Commands
 
-### 2.1. Populating the Database
+## Populating the Database
 
 ```bash
 # Reset and populate database (drops all tables, recreates with fresh data)
@@ -74,14 +74,14 @@ docker exec -it app_backend poetry run python scripts/populate.py --reset
 docker exec -it app_backend poetry run python scripts/populate.py
 ```
 
-### 2.2. Database Access
+## Database Access
 
 ```bash
 # Connect to PostgreSQL via psql
 docker exec -it app_db psql -U postgres -d app_db
 ```
 
-### 2.3. Database Queries
+## Database Queries
 
 Once connected to psql, you can run SQL commands:
 
@@ -111,7 +111,7 @@ JOIN groups g ON ug.group_id = g.id;
 \q
 ```
 
-### 2.4. Quick Database Queries (from command line)
+## Quick Database Queries (from command line)
 
 ```bash
 # Run a single SQL query without entering psql
@@ -124,9 +124,9 @@ docker exec -it app_db psql -U postgres -d app_db -c "\dt"
 docker exec -it app_db psql -U postgres -d app_db -c "SELECT username, email FROM users LIMIT 5;"
 ```
 
-## 3. Backend Commands (Python)
+## Backend Commands (Python)
 
-### 3.1. Linting and Formatting: Simple
+## Linting and Formatting: Simple
 
 ```bash
 # Check formatting (no changes) - uses flake8, isort, black
@@ -136,7 +136,7 @@ docker exec -it app_backend bash scripts/check.sh
 docker exec -it app_backend bash scripts/fix.sh
 ```
 
-### 3.2. Testing
+## Testing
 
 ```bash
 # Run all backend tests
@@ -152,9 +152,9 @@ docker exec -it app_backend poetry run pytest tests/path/to/test_file.py
 docker exec -it app_backend poetry run pytest --cov
 ```
 
-## 4. Frontend Commands (React/TypeScript)
+## Frontend Commands (React/TypeScript)
 
-### 4.1. Linting and Formatting: Simple
+## Linting and Formatting: Simple
 
 ```bash
 # Check for linting, formatting, and typescript errors (no changes)
@@ -165,7 +165,7 @@ docker exec -it app_frontend npm run check
 docker exec -it app_frontend npm run fix
 ```
 
-### 4.2. Linting and Formatting: Individual Tools
+## Linting and Formatting: Individual Tools
 
 ```bash
 # Individual tools:
@@ -186,7 +186,7 @@ docker exec -it app_frontend npm run format:check
 docker exec -it app_frontend npm run type-check
 ```
 
-### 4.3. Testing
+## Testing
 
 ```bash
 # Run frontend tests
@@ -196,9 +196,9 @@ docker exec -it app_frontend npm run test:verbose
 docker exec -it app_frontend npm run test:watch
 ```
 
-## 5. Mobile App Commands (React Native/Expo)
+## Mobile App Commands (React Native/Expo)
 
-### 5.1. Setup
+## Setup
 
 ```bash
 # Navigate to mobile directory
@@ -211,7 +211,7 @@ npm install
 npm start
 ```
 
-### 5.2. Running
+## Running
 
 ```bash
 # Run the ap
@@ -224,7 +224,7 @@ npx expo start
 # Run on web: press w
 ```
 
-### 5.3. Linting and Formatting: Simple
+## Linting and Formatting: Simple
 
 ```bash
 # Navigate to mobile directory first
@@ -237,7 +237,7 @@ npm run check
 npm run fix
 ```
 
-### 5.4. Linting and Formatting: Individual Tools
+## Linting and Formatting: Individual Tools
 
 ```bash
 # Individual tools:
@@ -258,7 +258,7 @@ npm run format:check
 npm run type-check
 ```
 
-### 5.5. Testing
+## Testing
 
 ```bash
 # Navigate to mobile directory first
@@ -274,9 +274,9 @@ npm run test:watch
 npm run test
 ```
 
-## 6. Quick Workflows
+## Quick Workflows
 
-### 6.1. Before Committing Code
+## Before Committing Code
 
 **Format & test the backend:**
 ```bash
@@ -308,7 +308,7 @@ npm run fix
 npm run test:verbose
 ```
 
-### 6.2. Complete Reset (Fresh Start)
+## Complete Reset (Fresh Start)
 ...because sometimes, you just need to start over.
 
 ```bash
@@ -322,7 +322,7 @@ docker compose up --build -d
 docker exec -it app_backend poetry run python scripts/populate.py --reset
 ```
 
-### 6.3. View Logs for Debugging
+## View Logs for Debugging
 
 ```bash
 # All services
@@ -338,14 +338,14 @@ docker compose logs -f frontend
 docker compose logs -f db
 ```
 
-## 7. Access Points
+## Access Points
 
 - **Frontend (Web App):** http://localhost:5173
 - **Backend API:** http://localhost:8000
 - **API Documentation:** http://localhost:8000/docs
 - **Database:** localhost:5433
 
-## 8. Default Credentials
+## Default Credentials
 
 After populating the database:
 - **Admin:** `admin` / `password`
@@ -353,11 +353,11 @@ After populating the database:
 
 Check `backend/scripts/sample_data/users.csv` for all available users (and feel free to modify it to meet your needs...these are just "fake" accounts for testing).
 
-## 9. Git Commands
+## Git Commands
 
 > **Note:** For workflow concepts, PR guidelines, and detailed explanations, see the [Git Workflow Guide](/resources/git-workflow).
 
-### 9.1. Branching
+## Branching
 
 ```bash
 # Create and switch to a new branch
@@ -374,7 +374,7 @@ git branch
 git branch -a
 ```
 
-### 9.2. Committing
+## Committing
 
 ```bash
 # Stage all changes
@@ -397,7 +397,7 @@ git log
 git log --oneline
 ```
 
-### 9.3. Rebasing
+## Rebasing
 
 ```bash
 # Update main branch
@@ -416,7 +416,7 @@ git rebase --continue
 git rebase --abort
 ```
 
-### 9.4. Pushing
+## Pushing
 
 ```bash
 # Push branch to remote
@@ -428,7 +428,7 @@ git push --force-with-lease origin your-branch-name
 # ⚠️ NEVER force push to main!
 ```
 
-### 9.5. Updating and Syncing
+## Updating and Syncing
 
 ```bash
 # Update local main branch
@@ -448,7 +448,7 @@ git diff
 git diff --staged
 ```
 
-### 9.6. Stashing (Temporary Save)
+## Stashing (Temporary Save)
 
 ```bash
 # Save current changes temporarily

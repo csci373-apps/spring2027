@@ -1,20 +1,27 @@
 ---
-title: "React Native + Expo"
-start_date: "2027-02-18"
+title: "Agenda: From Web to Mobile with an Agent"
+start_date: "2027-02-16"
 type: "activity"
-draft: 0
+draft: 1
+heading_max_level: 3
+ordering: 0
+agenda: 1
 ---
 
+## Goals
 
-## Learning Objectives
+- Understand how React Native and React are similar and different
+- Understand what Expo is, set up a project and read its structure
+- Build a mobile feature from a spec
+- Disclose AI use and show how you validated it
+- Reflect on what you learned from HW4
 
-By the end of this session, students will:
-- Understand React Native vs React: similarities and differences
-- Understand what Expo is and why we use it
-- Be able to set up an Expo project
-- Understand the structure of a React Native app
-- Reflect on what they learned from HW4 (frontend integration)
+## Agenda (100 minutes)
 
+1. React Native, Expo and code walkthrough (30 min)
+1. Instructor demo: progress visualization (15 min)
+1. Student build: profile details card (45 min)
+1. Discussion and pull request (10 min)
 
 ## React Native vs React
 
@@ -240,4 +247,107 @@ The mobile app follows a standard Expo Router structure:
 
 
 ## Intro to Homework 5
-* [Homework 5](/spring2026/assignments/hw05)
+* [Homework 5](/assignments/hw05)
+
+With your team, divide up the work and decide how you will approach it.
+
+## Today
+
+- You’ll watch a quick Cursor demo (prompt → review → refine).
+- Then you’ll use Cursor to add a small UI feature to the mobile app.
+- <span class="badge">new</span> Check out the new [Working with the Cursor AI Editor](/resources/howto-06-cursor) guide in the Resources section.
+
+
+## Setup
+
+Work in `starter-app/mobile`.
+
+- Run the app (Expo dev server)
+- Open these files in Cursor:
+  - `mobile/app/(tabs)/home.tsx`
+  - `mobile/app/(tabs)/profile.tsx`
+
+## Instructor demo: Progress visualization (15 minutes)
+
+Watch how the prompt gets refined and why.
+
+**Prompt 1 (start simple):**
+
+```text
+Create a component that shows progress across 9 modules
+```
+
+**Prompt 2 (add file path + stack):**
+
+```text
+In starter-app/mobile, create a component at mobile/components/demo/ModuleProgressCard.tsx that:
+- Uses React Native Paper components (Card, Text, ProgressBar)
+- Shows progress across 9 modules
+```
+
+**Prompt 3 (add details + integration):**
+
+```text
+Enhance the ModuleProgressCard component:
+- Show "X of 9 modules completed" as text
+- Add a progress bar showing overall completion percentage
+- Use placeholder data (hard-code an array of 9 modules with some marked as completed)
+- Use design tokens from theme.ts for spacing
+
+Then import and render it in mobile/app/(tabs)/home.tsx under the existing content.
+Definition of done: I can see a "Module Progress" card on the home screen showing completion status across 9 modules.
+```
+
+## Student build: Profile details card (45 minutes)
+
+Add a new “details” card to the existing Profile screen.
+
+**You will change:**
+- `mobile/app/(tabs)/profile.tsx`
+- plus **one new component file** you create
+
+### Requirements (keep it simple)
+
+- Use React Native Paper (`Card`, `Text`, etc.)
+- Use `useAuth()` from `mobile/contexts/AuthContext.tsx` to get `user`
+- Show a few fields (if present):
+  - Username
+  - Email
+  - First/Last name
+  - Organization
+  - Bio
+- If `user` is null, handle it gracefully (return `null` or show a simple message)
+
+### Prompt A (create the component)
+
+```text
+In starter-app/mobile, create mobile/components/profile/UserProfileDetailsCard.tsx.
+
+It should:
+- Use React Native Paper (Card, Text)
+- Use useAuth() from mobile/contexts/AuthContext.tsx
+- Display 3–5 user fields (username, email, first/last name, organization if present)
+- Use design tokens from theme.ts for spacing
+- No any types
+
+Definition of done:
+- The component renders without TypeScript errors
+```
+
+### Prompt B (add it to the screen)
+
+```text
+In mobile/app/(tabs)/profile.tsx, import and render UserProfileDetailsCard.
+Place it below the big profile header card.
+Use proper spacing with designTokens.
+
+Definition of done:
+- I can see the new details card on the Profile tab
+```
+
+## Discussion
+Answer briefly (2–3 sentences each):
+
+1. How'd it go?
+1. What prompt worked best today?
+1. What did Cursor get wrong that you had to fix?

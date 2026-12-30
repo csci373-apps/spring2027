@@ -22,6 +22,8 @@ export default function Week({
   const isHoliday = week.meetings.length > 0 && week.meetings.every((meeting) => meeting.holiday);
   const holidayNote = week.meetings[0]?.topic || 'No class';
   const rowClass = 'grid min-h-13 grid-cols-[6.2rem_minmax(0,1fr)_auto] items-center gap-2 px-3 py-2.5 text-left sm:gap-4 sm:px-5';
+  // Spring break has no week number, so it keeps its dates.
+  const weekLabel = week.number === null ? week.dateRange : `Week ${week.number}`;
   const dueLabels = week.meetings.flatMap((meeting) => {
     if (!meeting.due) return [];
     const items = Array.isArray(meeting.due) ? meeting.due : [meeting.due];
@@ -34,7 +36,7 @@ export default function Week({
     return (
       <div id={week.id} tabIndex={-1} className="scroll-mt-24 bg-paper">
         <div className={rowClass}>
-          <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
+          <span className="text-sm font-bold text-bulldog">{weekLabel}</span>
           <span className="text-sm font-semibold">{week.title}</span>
           <span className="col-start-2 text-sm text-muted sm:col-start-3">{holidayNote}</span>
         </div>
@@ -56,7 +58,7 @@ export default function Week({
           onClick={() => setShowDetails(!showDetails)}
           className={`${rowClass} w-full cursor-pointer focus-visible:-outline-offset-4 ${showDetails ? openHeaderClass : hoverHeaderClass}`}
         >
-          <span className="text-sm font-bold text-bulldog">{week.dateRange}</span>
+          <span className="text-sm font-bold text-bulldog">{weekLabel}</span>
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="text-sm font-semibold">{week.title}</span>
             {!showDetails && dueLabels.length > 0 && (

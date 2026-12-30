@@ -3,7 +3,7 @@ title: "Starter Code Setup Instructions"
 group: "How To Guides"
 group_order: 2
 order: 1
-quicklink: 1
+quick_link: 1
 heading_max_level: 3
 ---
 
@@ -11,7 +11,7 @@ The goal of the starter code is to provide a foundation for the course applicati
 
 ## How the Code is Organized
 
-### 1. Development Architecture
+## Development Architecture
 For development, the app is organized as follows:
 * The database server, backend server (FastAPI), and frontend server (React) each run in their own container managed by `docker-compose.yaml`. 
 * Expo (for mobile, React Native development) ***is not containerized,*** and must run it on your local system. That said, it can still interact with the containerized FastAPI server (via localhost:8000).
@@ -51,7 +51,7 @@ For development, the app is organized as follows:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### 2. Production
+## Production
 Single container serves both frontend (static) and backend (FastAPI). Mobile app built with EAS, distributed as APK/IPA.
 
 ```bash
@@ -116,7 +116,7 @@ Single container serves both frontend (static) and backend (FastAPI). Mobile app
 
 ## What's Included
 
-### 1. Backend (FastAPI + PostgreSQL)
+## Backend (FastAPI + PostgreSQL)
 
 **Core Infrastructure:**
 - FastAPI server with async SQLAlchemy ORM
@@ -142,7 +142,7 @@ Single container serves both frontend (static) and backend (FastAPI). Mobile app
 - Automatic role seeding on startup
 - Sample data generation with Faker
 
-### 2. Frontend (React + TypeScript + Mantine)
+## Frontend (React + TypeScript + Mantine)
 
 **Core Infrastructure:**
 - React 19 with TypeScript
@@ -164,7 +164,7 @@ Single container serves both frontend (static) and backend (FastAPI). Mobile app
 
 **Web Demo**: <a href="https://dev.example.unca.info/" target="_blank">https://dev.example.unca.info/</a>
 
-### 3. Mobile App (React Native + Expo)
+## Mobile App (React Native + Expo)
 
 **Core Infrastructure:**
 - Expo SDK 54
@@ -185,7 +185,7 @@ Single container serves both frontend (static) and backend (FastAPI). Mobile app
 
 **Note:** Mobile app is simplified and primarily serves as a foundation for future development.
 
-### 4. Development Tools
+## Development Tools
 
 **Docker & Docker Compose:**
 - PostgreSQL database container
@@ -222,14 +222,14 @@ The following features are intentionally excluded from the starter code and will
 
 ## Setup Instructions
 
-### 1. Prerequisites
+## Prerequisites
 
 - **Docker & Docker Compose** - For running backend and frontend
 - **Node.js 18.x or 20.x** - For mobile app development (avoid 19.x or 21+)
 - **Git** - Version control
 - **SSH key** - For GitHub authentication
 
-### 2. Initial Setup
+## Initial Setup
 
 1. **ONE member of your team** will fork the base repository, located here: https://github.com/csci373-apps/starter-app. This person will then add the rest of their teammates as collaborators. 
 
@@ -251,7 +251,7 @@ The following features are intentionally excluded from the starter code and will
    ```
    Edit `.env` if needed (defaults usually work for local development).
 
-### 3. Backend + Web-UI Setup
+## Backend + Web-UI Setup
 
 1. **Build your Docker images, volumes, and containers:**
     First, make sure that Docker Desktop is running on your machine. Also, if you've previously built a container that also uses ports 5433, 5173, or 8000, please stop those containers before proceeding.
@@ -284,7 +284,7 @@ The following features are intentionally excluded from the starter code and will
    - **User account**: user/password
 
 
-### 4. Mobile App Setup
+## Mobile App Setup
 
 The Mobile App Setup does not use Docker, so you will have to configure Expo and React Native manually.
 
@@ -331,7 +331,7 @@ The Mobile App Setup does not use Docker, so you will have to configure Expo and
      - Install Expo Go app on your phone (see Prerequisites above)
      - Scan the QR code shown in the terminal with your device's camera
 
-### 5. Useful Commands
+## Useful Commands
 
 For a comprehensive list of development commands, see the [Development Cheatsheet](/resources/cheatsheet).
 

@@ -20,7 +20,7 @@ This guide covers deploying your Expo app using **EAS (Expo Application Services
 
 ## Installation
 
-### 1. Check if EAS CLI is Already Installed
+## Check if EAS CLI is Already Installed
 
 First, check if you already have EAS CLI installed:
 
@@ -30,7 +30,7 @@ eas --version
 
 If you see a version number (e.g., `5.0.0`), EAS CLI is already installed and you can skip to the next step. If you get a "command not found" error, proceed to install it.
 
-### 2. Install EAS CLI
+## Install EAS CLI
 
 If EAS CLI is not installed, install it globally:
 
@@ -46,7 +46,7 @@ npx eas-cli --version
 
 **Note:** Using `npx` doesn't require installation, but you'll need to use `npx eas-cli` for every command instead of just `eas`.
 
-### 3. Login to Expo
+## Login to Expo
 
 ```bash
 eas login
@@ -59,7 +59,7 @@ This will prompt you to:
 
 If you don't have an account, create one at [expo.dev/signup](https://expo.dev/signup).
 
-### 4. Navigate to Your Project
+## Navigate to Your Project
 
 Navigate to your mobile project directory:
 

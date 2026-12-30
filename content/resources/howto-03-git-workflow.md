@@ -3,17 +3,17 @@ title: "Git Workflow"
 group: "How To Guides"
 group_order: 2
 order: 3
-quicklink: 1
+quick_link: 1
 ---
 
 This guide covers the Git workflow you'll use during Phase 1 of the course. In Phase 1, each team works in their own forked repository, and all team members are collaborators on that fork.
 
 
-## 1. Creating a Good Pull Request
+## Creating a Good Pull Request
 
 Before opening a PR, use this checklist:
 
-### 1.1. Pre-PR Checklist
+## Pre-PR Checklist
 
 - **Code works**: Your code compiles, runs, and doesn't break existing functionality
 - **Tests pass**: All existing tests pass, and you've added tests for new functionality
@@ -22,7 +22,7 @@ Before opening a PR, use this checklist:
 - **Linting/formatting**: Code follows project style (run `npm run fix` or `bash scripts/fix.sh`)
 - **No debug code**: Removed console.logs, commented-out code, and temporary debugging statements
 
-### 1.2. PR Description Template
+## PR Description Template
 
 Every PR should include:
 
@@ -59,18 +59,18 @@ This addresses HW1 requirement to write tests for 3 existing endpoints. The logi
 - Closes #123 (if applicable)
 ```
 
-### 1.3. PR Best Practices
+## PR Best Practices
 
 - **Keep PRs focused**: One feature or fix per PR. If you have multiple unrelated changes, create separate PRs.
 - **Small is better**: Smaller PRs are easier to review and understand. Aim for PRs that can be reviewed in 15-30 minutes.
 - **Self-review first**: Review your own PR before asking others. Look for typos, obvious bugs, and unclear code.
 - **Request reviews**: Tag your teammates for review. Don't merge your own PRs.
 
-## 2. Reviewing a Pull Request
+## Reviewing a Pull Request
 
 When reviewing a PR, your goal is to help improve code quality and catch issues before they're merged.
 
-### 2.1. Review Checklist
+## Review Checklist
 
 - **Understand the change**: Read the PR description and understand what it's trying to accomplish
 - **Code works**: Check that the code compiles and tests pass (if CI shows failures, note them)
@@ -79,7 +79,7 @@ When reviewing a PR, your goal is to help improve code quality and catch issues 
 - **No obvious bugs**: Check for logic errors, edge cases, and potential issues
 - **Documentation**: Ensure code is readable and well-commented where needed
 
-### 2.2. How to Give Good Feedback
+## How to Give Good Feedback
 
 **✅ Do:**
 - Be constructive and kind
@@ -96,7 +96,7 @@ When reviewing a PR, your goal is to help improve code quality and catch issues 
 - Make it personal
 - Approve without actually reviewing
 
-### 2.3. Types of Comments
+## Types of Comments
 
 1. **Questions**: "I'm not sure I understand this logic. Can you explain why we check `user.is_active` here?"
 
@@ -106,7 +106,7 @@ When reviewing a PR, your goal is to help improve code quality and catch issues 
 
 4. **Praise**: "Great test coverage! I like how you handled the edge cases."
 
-### 2.4. Review Workflow
+## Review Workflow
 
 1. **Read the PR description** to understand the context
 2. **Look at the "Files changed" tab** to see all modifications
@@ -116,7 +116,7 @@ When reviewing a PR, your goal is to help improve code quality and catch issues 
 5. **Approve or request changes** when done reviewing
 6. **Follow up** if the author asks questions or makes updates
 
-### 2.5. Example Review Comments
+## Example Review Comments
 
 * **Good comment:** *"This function is doing a lot. Consider breaking it into smaller functions: one to validate input, one to fetch the user, and one to create the response. This would make it easier to test each part separately."*
     * **Less helpful comment:**  *"This is wrong."*
@@ -125,7 +125,7 @@ When reviewing a PR, your goal is to help improve code quality and catch issues 
 
 * **Good suggestion:** *"The variable name `data` is a bit generic. Since this contains user information, maybe `user_data` or `user_info` would be clearer?"*
 
-### 2.6. Approving vs. Requesting Changes
+## Approving vs. Requesting Changes
 
 - **Approve**: The PR looks good and is ready to merge (after rebase if needed)
 - **Request changes**: There are issues that need to be addressed before merging
@@ -133,17 +133,17 @@ When reviewing a PR, your goal is to help improve code quality and catch issues 
 
 **Note:** Even if you approve, the author should still rebase onto latest `main` before merging.
 
-## 3. Git Workflow Concepts
+## Git Workflow Concepts
 
 > **Quick Reference:** For Git commands, see the [Cheatsheet](/resources/cheatsheet#9-git-commands).
 
-### 3.1. Feature Branches
+## Feature Branches
 
 Never commit directly to `main`. Create a branch for each feature/assignment.
 
 **Why?** Feature branches keep your work isolated and make it easier to review changes before they're merged into the main codebase.
 
-### 3.2. Commit Logical Units of Work
+## Commit Logical Units of Work
 
 Commit when you've completed a logical piece of work (not just every 5 minutes!)
 
@@ -162,7 +162,7 @@ Commit when you've completed a logical piece of work (not just every 5 minutes!)
 
 **Rule of thumb:** Each commit should represent a working state that you'd be okay showing in a PR.
 
-### 3.3. Clean Up Commits Before Pushing
+## Clean Up Commits Before Pushing
 
 Before pushing your branch, clean up your commit history.
 
@@ -171,7 +171,7 @@ Before pushing your branch, clean up your commit history.
 
 **Why clean up?** Your commit history tells a story. Make it a good one! Clean history makes code reviews easier and helps teammates understand what changed.
 
-### 3.4. Rebase Before Merging (Required)
+## Rebase Before Merging (Required)
 
 **Before your PR can be merged, you must rebase your branch onto the latest `main`.**
 
@@ -198,9 +198,9 @@ Before pushing your branch, clean up your commit history.
 
 **Policy:** All PRs must be rebased onto the latest `main` before they can be merged. This keeps the project history clean and linear.
 
-## 4. Common Scenarios
+## Common Scenarios
 
-### 4.1. Scenario 1: Good Commit Workflow
+## Scenario 1: Good Commit Workflow
 
 1. Create a feature branch
 2. Make a small change (add a comment, fix a bug, add a test)
@@ -208,20 +208,20 @@ Before pushing your branch, clean up your commit history.
 4. Commit with clear message
 5. Push and create PR
 
-### 4.2. Scenario 2: Oops, I Committed Broken Code
+## Scenario 2: Oops, I Committed Broken Code
 
 1. Realize the last commit has a bug
 2. Fix the bug
 3. Amend the commit (see [Cheatsheet](/resources/cheatsheet#92-committing) for commands)
 4. Force push (since we amended)
 
-### 4.3. Scenario 3: Too Many Small Commits
+## Scenario 3: Too Many Small Commits
 
 1. You have 5 "save point" commits
 2. Interactive rebase to squash them (see [Cheatsheet](/resources/cheatsheet#93-rebasing) for commands)
 3. Result: Clean history with logical commits
 
-## 5. Team Fork Structure
+## Team Fork Structure
 
 In Phase 1:
 - One team member forks the starter repository

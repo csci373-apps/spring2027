@@ -1,10 +1,27 @@
 ---
-title: "Figma Practice: Frames, Components, and Auto Layout"
-start_date: "2027-03-18"
+title: "Agenda: Design Systems in Figma"
+start_date: "2027-03-04"
 type: "activity"
-draft: 0
+draft: 1
 heading_max_level: 3
+ordering: 0
+agenda: 1
 ---
+
+## Goals
+
+- Import tokens and switch themes
+- Practice frames, Auto Layout and reusable components
+- Build a Button with variants
+
+## Agenda (100 minutes)
+
+1. Tokens, components and token import (25 min)
+1. Create two frames (10 min)
+1. One reusable pattern with Auto Layout (20 min)
+1. Turn it into a component (15 min)
+1. Build one small screen section (20 min)
+1. Share-out (10 min)
 
 ## Today
 
@@ -21,7 +38,7 @@ heading_max_level: 3
 - Open Figma.
 - Download the token pack from `HW7`:
 
-<a href="/spring2026/downloads/hw07.zip" class="button">hw07.zip</a>
+<a href="/downloads/hw07.zip" class="button">hw07.zip</a>
 
 - Import the token JSON files if you are ready to do so.
 - Have your `HW6` wireframes nearby so you can refer to one real screen from your team's work.
@@ -37,7 +54,7 @@ By the end of class, your team should have:
 
 This does **not** need to be a complete homework submission. Think of this as a guided warm-up for `HW7`.
 
-## Part 1 - Create Two Frames (10 minutes)
+## Create Two Frames (10 minutes)
 
 Create a new Figma page called `Practice`.
 
@@ -62,7 +79,7 @@ Examples:
 
 The goal here is just to get comfortable placing content inside frames and thinking about desktop vs. mobile space.
 
-## Part 2 - Build One Reusable Pattern with Auto Layout (20 minutes)
+## Build One Reusable Pattern with Auto Layout (20 minutes)
 
 Choose **one small repeated pattern** from your `HW6` work.
 
@@ -87,7 +104,7 @@ As you work, ask:
 - If the text got longer, would the layout still work?
 - Does this feel like a flexible building block?
 
-## Part 3 - Turn It into a Component (15 minutes)
+## Turn It into a Component (15 minutes)
 
 Convert your pattern into a **component**.
 
@@ -104,7 +121,7 @@ Place instances of the component in both the desktop and mobile frames.
 
 As a team, notice what gets easier once the pattern is reusable.
 
-## Part 4 - Build One Small Screen Section (20 minutes)
+## Build One Small Screen Section (20 minutes)
 
 Using your component, create **one section of a screen** that could belong to your `HW6` stakeholder.
 
@@ -125,7 +142,7 @@ Requirements:
 
 Do not worry about making the whole app. Focus on one section that is organized, reusable, and responsive.
 
-## Part 5 - Quick Share-Out (10 minutes)
+## Quick Share-Out (10 minutes)
 
 Be ready to show:
 
@@ -156,4 +173,3 @@ Before you leave, make sure your team can answer:
 - Apply tokens to colors, spacing, or text styles.
 - Duplicate your frame and try a second theme.
 - Start a second screen section from your `HW6` wireframes.
-

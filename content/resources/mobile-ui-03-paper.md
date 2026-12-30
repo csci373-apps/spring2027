@@ -27,12 +27,12 @@ React Native Paper is already configured in the starter code. The theme is set u
 
 ## Common Paper Components
 
-### 1. Layout
+## Layout
 
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Surface/" target="_blank" rel="noopener noreferrer">**Surface**</a> - Container component with elevation and background color.
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Divider/" target="_blank" rel="noopener noreferrer">**Divider**</a> - Horizontal divider line for separating content.
 
-### 2. Form
+## Form
 
 - <a href="https://callstack.github.io/react-native-paper/docs/components/TextInput/" target="_blank" rel="noopener noreferrer">**TextInput**</a> - Text input field with label, helper text, and error states.
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Button/" target="_blank" rel="noopener noreferrer">**Button**</a> - Button component with multiple modes (contained, outlined, text, elevated).
@@ -40,13 +40,13 @@ React Native Paper is already configured in the starter code. The theme is set u
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Checkbox/" target="_blank" rel="noopener noreferrer">**Checkbox**</a> - Checkbox for multiple selections.
 - <a href="https://callstack.github.io/react-native-paper/docs/components/RadioButton/" target="_blank" rel="noopener noreferrer">**RadioButton**</a> - Radio button for single selection from a group.
 
-### 3. Feedback
+## Feedback
 
 - <a href="https://callstack.github.io/react-native-paper/docs/components/ActivityIndicator/" target="_blank" rel="noopener noreferrer">**ActivityIndicator**</a> - Loading spinner indicator.
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Snackbar/" target="_blank" rel="noopener noreferrer">**Snackbar**</a> - Temporary message notification that appears at the bottom of the screen.
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Banner/" target="_blank" rel="noopener noreferrer">**Banner**</a> - Banner component for displaying important messages.
 
-### 4. Data Display
+## Data Display
 
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Card/" target="_blank" rel="noopener noreferrer">**Card**</a> - Card container with optional sections (title, content, actions).
 - <a href="https://callstack.github.io/react-native-paper/docs/components/List/" target="_blank" rel="noopener noreferrer">**List**</a> - List component with icons, avatars, and actions.
@@ -54,7 +54,7 @@ React Native Paper is already configured in the starter code. The theme is set u
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Badge/" target="_blank" rel="noopener noreferrer">**Badge**</a> - Badge component for displaying small status indicators.
 - <a href="https://callstack.github.io/react-native-paper/docs/components/DataTable/" target="_blank" rel="noopener noreferrer">**DataTable**</a> - Table component for displaying structured data.
 
-### 5. Overlay
+## Overlay
 
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Dialog/" target="_blank" rel="noopener noreferrer">**Dialog**</a> - Modal dialog overlay for focused interactions.
 - <a href="https://callstack.github.io/react-native-paper/docs/components/Portal/" target="_blank" rel="noopener noreferrer">**Portal**</a> - Renders children outside the component tree (useful for modals).

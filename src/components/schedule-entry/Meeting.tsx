@@ -2,11 +2,10 @@
 
 import clsx from 'clsx';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useMeetingChecklist } from './useMeetingChecklist';
 import ResourceQuiz from '@/components/ResourceQuiz';
 import { MeetingData, Assignment } from './types';
-import ActivitiesList from './ActivitiesList';
 import QuizzesList from './QuizzesList';
 import ScheduleIcon from './ScheduleIcons';
 import MeetingReadings from './MeetingReadings';
@@ -28,7 +27,7 @@ interface MeetingProps {
 }
 
 export default function Meeting({ 
-  meeting, 
+  meeting: fullMeeting, 
   showDetails, 
   setShowDetails,
   enableChecklist = true,
@@ -37,12 +36,22 @@ export default function Meeting({
   collapsible = true,
   nested = false,
 }: MeetingProps) {
+  // Slides and activities are listed only on the day's detail page. A day with an
+  // agenda page also keeps its description and quizzes there, even while the page is
+  // a draft. The completion checklist uses this trimmed copy too.
+  const meeting = useMemo(
+    () => ({
+      ...fullMeeting,
+      activities: undefined,
+      ...(fullMeeting.hasAgenda
+        ? { description: undefined, quizzes: undefined, scheduleQuizzes: undefined }
+        : {}),
+    }),
+    [fullMeeting],
+  );
   const [isDark, setIsDark] = useState(false);
   const [openQuizSlug, setOpenQuizSlug] = useState<string | null>(null);
   const meetingKey = `meeting-${meeting.date}-${meeting.topic.replace(/\s+/g, '-').toLowerCase()}`;
-  // Filter out excluded activities
-  const filteredActivities = meeting.activities?.filter(activity => !(activity.excluded === 1)) || [];
-  const hasActivities = filteredActivities.length > 0;
   const hasQuizzes = meeting.quizzes && meeting.quizzes.length > 0;
   const hasScheduleQuizzes = meeting.scheduleQuizzes && meeting.scheduleQuizzes.length > 0;
   const hasAnyQuizzes = hasQuizzes || hasScheduleQuizzes;
@@ -52,8 +61,8 @@ export default function Meeting({
   const hasDue = 'due' in meeting && meeting.due;
   // Check if this is a tutorial-only meeting (topic is "Tutorial" and only has assigned, no other details)
   const isTutorialOnlyMeeting = meeting.topic === 'Tutorial' && 
-    !hasActivities && !hasAnyQuizzes && !hasReadings && !hasOptionalReadings && !hasDue && hasAssigned;
-  const hasMoreDetails = hasActivities || hasAnyQuizzes || hasReadings || hasOptionalReadings || hasAssigned || hasDue;
+    !hasAnyQuizzes && !hasReadings && !hasOptionalReadings && !hasDue && hasAssigned;
+  const hasMoreDetails = hasAnyQuizzes || hasReadings || hasOptionalReadings || hasAssigned || hasDue;
   
   // Extract tutorial info for tutorial-only meetings
   const getTutorialInfo = () => {
@@ -92,11 +101,12 @@ export default function Meeting({
   const tutorialInfo = getTutorialInfo();
   const isHoliday = 'holiday' in meeting && meeting.holiday;
   const detailsOpen = collapsible ? showDetails : true;
-  const weekdayLabel = meeting.date.startsWith('Th')
-    ? 'Thursday'
-    : meeting.date.startsWith('Tu')
-      ? 'Tuesday'
-      : meeting.date;
+  // "Tu, Jan 12" is shown as "Tu, 1/12".
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const weekdayLabel = meeting.date.replace(
+    /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d+)/,
+    (_, month: string, day: string) => `${months.indexOf(month) + 1}/${day}`,
+  );
 
   // Use checklist hook only if enabled
   const checklist = useMeetingChecklist(meeting, meetingKey, {
@@ -252,6 +262,25 @@ export default function Meeting({
   
   const openQuiz = meeting.quizzes?.find(q => q.slug === openQuizSlug);
   
+  if (meeting.type === 'deadline') {
+    return (
+      <div className={containerClassName} style={containerStyle}>
+        <span className="inline-flex w-fit items-center rounded-md px-3 py-1 text-sm leading-5 font-bold text-muted">
+          {weekdayLabel}
+        </span>
+        <div className="w-full min-w-0 py-1">
+          <AssignmentsList
+            due={meeting.due}
+            deadline
+            meetingKey={meetingKey}
+            checklist={checklist}
+            enableChecklist={enableChecklist}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
     <div 
@@ -293,6 +322,14 @@ export default function Meeting({
                         {tutorialInfo.text}
                       </Link>
                     )
+                  ) : meeting.agendaUrl ? (
+                    <Link
+                      href={meeting.agendaUrl}
+                      className="font-semibold schedule-link underline underline-offset-2"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {meeting.topic}
+                    </Link>
                   ) : (
                     <span className={clsx("transition-all duration-300 ease-in-out", {
                       'font-semibold': detailsOpen || isTutorialOnlyMeeting || nested,
@@ -312,14 +349,6 @@ export default function Meeting({
                             : meeting.description}
                         </div>
                     )}
-                    {meeting.activities && (
-                      <ActivitiesList
-                        activities={meeting.activities}
-                        meetingKey={meetingKey}
-                        checklist={checklist}
-                        enableChecklist={enableChecklist}
-                      />
-                    )}
                     <MeetingReadings
                       date={meeting.date}
                       readings={meeting.readings}
@@ -328,24 +357,13 @@ export default function Meeting({
                       checklist={checklist}
                       enableChecklist={enableChecklist}
                     />
-                    {meeting.assigned && !isTutorialOnlyMeeting && (
-                      <AssignmentsList
-                        assignments={meeting.assigned}
-                        type="assigned"
-                        meetingKey={meetingKey}
-                        checklist={checklist}
-                        enableChecklist={enableChecklist}
-                      />
-                    )}
-                    {meeting.due && (
-                      <AssignmentsList
-                        assignments={meeting.due}
-                        type="due"
-                        meetingKey={meetingKey}
-                        checklist={checklist}
-                        enableChecklist={enableChecklist}
-                      />
-                    )}
+                    <AssignmentsList
+                      assigned={isTutorialOnlyMeeting ? undefined : meeting.assigned}
+                      due={meeting.due}
+                      meetingKey={meetingKey}
+                      checklist={checklist}
+                      enableChecklist={enableChecklist}
+                    />
                     <QuizzesList
                       quizzes={meeting.quizzes}
                       scheduleQuizzes={meeting.scheduleQuizzes}

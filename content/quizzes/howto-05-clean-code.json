@@ -1,6 +1,7 @@
 {
+  "draft": 1,
   "quizName": "Clean Code Best Practices",
-  "start_date": "2027-02-04",
+  "start_date": "2027-01-26",
   "questions": [
     {
       "id": "q1",

@@ -4,8 +4,10 @@ import Link from 'next/link';
 import { Assignment } from './types';
 
 interface AssignmentsListProps {
-  assignments: Assignment | string | (Assignment | string)[];
-  type: 'assigned' | 'due';
+  assigned?: Assignment | string | (Assignment | string)[] | null;
+  due?: Assignment | string | (Assignment | string)[] | null;
+  /** A deadline-only row: no heading, and the time after each item. */
+  deadline?: boolean;
   meetingKey: string;
   checklist: {
     isChecked: (key: string) => boolean;
@@ -14,18 +16,30 @@ interface AssignmentsListProps {
   enableChecklist: boolean;
 }
 
+// "Due" uses the same yellow as the collapsed week headers.
+const BADGE_COLORS = {
+  due: 'bg-[#fcf0de] text-[#805022] dark:bg-[#3a2a18] dark:text-[#f0c48a]',
+  assigned: 'bg-[#e3f2e6] text-[#2a6037] dark:bg-[#1b3323] dark:text-[#9fd6ab]',
+};
+
 export default function AssignmentsList({
-  assignments,
-  type,
+  assigned,
+  due,
+  deadline = false,
   meetingKey,
   checklist,
   enableChecklist,
 }: AssignmentsListProps) {
-  if (!assignments) {
+  const rows = (['due', 'assigned'] as const).flatMap((type) => {
+    const value = type === 'assigned' ? assigned : due;
+    if (!value) return [];
+    return (Array.isArray(value) ? value : [value]).map((assignment, index) => ({ type, assignment, index }));
+  });
+  if (rows.length === 0) {
     return null;
   }
 
-  function renderAssignment(assignment: Assignment | string, index?: number) {
+  function renderAssignment(assignment: Assignment | string, type: 'assigned' | 'due', index: number) {
     if (typeof assignment === 'string') {
       return assignment;
     }
@@ -38,7 +52,7 @@ export default function AssignmentsList({
     // Extract assignment ID from URL (e.g., "/assignments/hw01/" -> "hw01")
     const assignmentId = assignment.url?.match(/\/assignments\/([^\/]+)\/?/)?.[1];
     // Use assignment ID for syncing with assignments page, fallback to meeting key for manual entries
-    const assignmentKey = assignmentId ? `assignment-${assignmentId}` : (index !== undefined ? `${meetingKey}-due-${index}` : `${meetingKey}-${type}`);
+    const assignmentKey = assignmentId ? `assignment-${assignmentId}` : `${meetingKey}-due-${index}`;
     // For assignments with IDs, check the assignment key (primary). For manual entries, check schedule key.
     // The isChecked function already checks both state and localStorage
     const assignmentPageChecked = assignmentId ? checklist.isChecked(`assignment-${assignmentId}`) : false;
@@ -130,19 +144,20 @@ export default function AssignmentsList({
     );
   }
 
-  const label = type === 'assigned' ? 'Assigned' : 'Due';
-  const assignmentsArray = Array.isArray(assignments) ? assignments : [assignments];
-
   return (
-    <div className="mb-4">
-      <strong className="text-sm font-bold text-ink">{label}: </strong>
-        <ul className="!mt-2 !list-disc !pl-5">
-          {assignmentsArray.map((assignment, index) => (
-            <li key={index} className="text-sm text-ink">
-              {renderAssignment(assignment, index)}
-            </li>
-          ))}
-        </ul>
+    <div className={deadline ? '' : 'mb-4'}>
+      {!deadline && <strong className="text-sm font-bold text-ink">Assignments:</strong>}
+      <ul className={deadline ? '!my-0 !list-none !pl-0' : '!mt-2 !list-none !pl-0'}>
+        {rows.map(({ type, assignment, index }) => (
+          <li key={`${type}-${index}`} className="!mb-2 flex items-start gap-2 text-sm text-ink last:!mb-0">
+            <span className={`mt-0.5 inline-block w-[4.75rem] shrink-0 rounded py-0.5 text-center text-[0.65rem] font-bold uppercase tracking-wide ${BADGE_COLORS[type]}`}>
+              {type === 'assigned' ? 'Assigned' : 'Due'}
+            </span>
+            {renderAssignment(assignment, type, index)}
+            {deadline && <span className="whitespace-nowrap text-muted">· 11:59pm</span>}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
